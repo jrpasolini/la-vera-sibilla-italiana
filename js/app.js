@@ -88,11 +88,18 @@
 
   // ---------- roteamento ----------
   const VIEWS = ['tiragem', 'galeria', 'carta', 'sobre'];
+  let currentView = null, consultationScroll = 0;
   function route() {
     const parts = (location.hash || '#/tiragem').replace(/^#\/?/, '').split('/');
     let view = VIEWS.includes(parts[0]) ? parts[0] : 'tiragem';
     if (view === 'carta' && !BY_ID.has(parts[1])) view = 'galeria';
+    const previous = currentView;
+    if (previous === 'tiragem' && view !== 'tiragem') consultationScroll = window.scrollY;
+    if ($('#ficha-modal').open) $('#ficha-modal').close();
+    currentView = view;
     VIEWS.forEach(name => { $('#v-' + name).hidden = name !== view; });
+    $('#galeria-retorno').hidden = !lastDraw;
+    if (view !== 'carta') document.title = 'La Vera Sibilla Italiana';
     document.querySelectorAll('.menu a').forEach(a => {
       const active = a.dataset.rota === view || (view === 'carta' && a.dataset.rota === 'galeria');
       if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -100,7 +107,11 @@
     if (view === 'galeria') renderGallery(parts[1]);
     if (view === 'carta') renderCard(BY_ID.get(parts[1]));
     if (view === 'sobre') renderAbout();
-    if (route.started) { window.scrollTo(0, 0); $('#conteudo').focus({ preventScroll: true }); }
+    if (route.started && previous !== view) {
+      const returning = view === 'tiragem' && Boolean(lastDraw);
+      window.scrollTo(0, returning ? consultationScroll : 0);
+      (returning ? $('#resultado') : $('#conteudo')).focus({ preventScroll: true });
+    } else if (route.started && view === 'carta') { window.scrollTo(0, 0); $('#conteudo').focus({ preventScroll: true }); }
     route.started = true;
   }
 
@@ -151,11 +162,7 @@
       h('header', { class: 'bloco-topo' }, h('h3', { text: t('b_' + b.id) }), seal(b.origem, b.divergencia)), body);
   }
 
-  function renderCard(card) {
-    const view = $('#v-carta');
-    const index = CARDS.indexOf(card);
-    const prev = CARDS[(index - 1 + CARDS.length) % CARDS.length];
-    const next = CARDS[(index + 1) % CARDS.length];
+  function cardContent(card, item = null) {
     const blocks = [...card.blocos].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
     const printed = h('div', { class: 'impresso' },
       h('h3', { class: 'sobretitulo', text: t('impresso') }),
@@ -164,25 +171,64 @@
       h('p', { class: 'impresso-linha' }, h('span', { class: 'rot', text: t('impresso_lados') }),
         h('span', { lang: 'de', text: card.impresso.de }), ' · ', h('span', { lang: 'en', text: card.impresso.en }), ' · ', h('span', { lang: 'fr', text: card.impresso.fr })),
       seal('tradicao'));
-    view.replaceChildren(
-      h('nav', { class: 'ficha-nav', 'aria-label': 'Navegação entre cartas' },
-        h('a', { href: '#/galeria', class: 'link', text: '← ' + t('voltar') }),
-        h('span', { class: 'ficha-setas' },
-          h('a', { href: '#/carta/' + prev.id, class: 'link', 'aria-label': t('anterior') + ': ' + prev.nome, text: '‹ ' + prev.numero }),
-          h('a', { href: '#/carta/' + next.id, class: 'link', 'aria-label': t('proxima') + ': ' + next.nome, text: next.numero + ' ›' }))),
-      h('div', { class: 'ficha' },
-        h('figure', { class: 'ficha-arte' },
+    return h('div', { class: 'ficha' },
+        h('figure', { class: 'ficha-arte' + (item?.invertida ? ' ficha-invertida' : '') },
           h('img', { src: img(card), alt: `${t('alt_carta')} ${card.numero}: ${card.nome} — ${blockText(block(card, 'cena')) || ''}`, width: 271, height: 419 }),
           h('figcaption', { class: 'mini', text: t('arte_credito') })),
         h('div', { class: 'ficha-texto' },
           h('p', { class: 'sobretitulo' }, `${t('numero')} ${card.numero} · ${suitLabel(card)}`),
-          h('h1', { class: 'nome-it', lang: 'it', text: card.nome }),
-          h('div', { class: 'linha-tom' }, card.tom ? h('span', { class: 'rot', text: t('tom') + ':' }) : null, tomBadge(card.tom), h('span', { class: 'palavras', text: words(card) })),
+          h(item ? 'h2' : 'h1', { class: 'nome-it', lang: 'it', text: card.nome }),
+          item ? h('p', { class: 'ficha-orientacao', text: item.posicao ? item.posicao + ' · ' + t(item.invertida ? 'invertida' : 'direita') : t('ficha_referencia') }) : null,
+          h('div', { class: 'linha-tom' }, card.tom && !item?.invertida ? h('span', { class: 'rot', text: t('tom') + ':' }) : null, tomBadge(item?.invertida ? null : card.tom), h('span', { class: 'palavras', text: words(card, item?.invertida) })),
+          item?.posicao && block(card, item.invertida ? 'essencia_invertida' : 'essencia') ? h('section', { class: 'bloco ficha-destaque' }, h('h3', { text: t('ficha_na_tiragem') }), h('p', { text: blockText(block(card, item.invertida ? 'essencia_invertida' : 'essencia')) })) : null,
           h('div', { class: 'legenda-selos' }, seal('tradicao'), h('span', { class: 'mini', text: t('tradicao_desc') }), seal('curadoria'), h('span', { class: 'mini', text: t('curadoria_desc') })),
           printed,
-          ...blocks.map(b => renderBlock(card, b)))));
+          ...blocks.map(b => renderBlock(card, b))));
+  }
+
+  function renderCard(card) {
+    const view = $('#v-carta');
+    const index = CARDS.indexOf(card);
+    const prev = CARDS[(index - 1 + CARDS.length) % CARDS.length];
+    const next = CARDS[(index + 1) % CARDS.length];
+    view.replaceChildren(
+      h('nav', { class: 'ficha-nav', 'aria-label': t('ficha_navegacao') },
+        h('span', { class: 'ficha-retornos' },
+          h('a', { href: '#/galeria', class: 'link', text: '← ' + t('voltar') }),
+          lastDraw ? h('a', { href: '#/tiragem', class: 'link', text: '← ' + t('voltar_consulta') }) : null),
+        h('span', { class: 'ficha-setas' },
+          h('a', { href: '#/carta/' + prev.id, class: 'link', 'aria-label': t('anterior') + ': ' + prev.nome, text: '‹ ' + prev.numero }),
+          h('a', { href: '#/carta/' + next.id, class: 'link', 'aria-label': t('proxima') + ': ' + next.nome, text: next.numero + ' ›' }))),
+      cardContent(card));
     document.title = `${card.nome} — La Vera Sibilla Italiana`;
   }
+
+  // A ficha modal reutiliza o catálogo sem alterar a rota, a tiragem ou a leitura IA.
+  let modalTrigger = null, modalScroll = 0;
+  function openCardModal(item, trigger) {
+    const dialog = $('#ficha-modal');
+    if (!dialog.open) { modalTrigger = trigger; modalScroll = window.scrollY; }
+    $('#ficha-modal-titulo').textContent = t('ficha_modal_titulo') + ' — ' + item.card.nome;
+    $('#ficha-modal-corpo').replaceChildren(cardContent(item.card, item));
+    if (!dialog.open) dialog.showModal();
+    $('#ficha-modal-corpo').scrollTop = 0;
+    $('#ficha-modal-fechar').focus({ preventScroll: true });
+  }
+  $('#ficha-modal-fechar').addEventListener('click', () => $('#ficha-modal').close());
+  $('#ficha-modal').addEventListener('close', () => {
+    if (currentView === 'tiragem') { window.scrollTo(0, modalScroll); modalTrigger?.focus({ preventScroll: true }); }
+    modalTrigger = null;
+  });
+  $('#ficha-modal').addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#/carta/"]');
+    if (link) {
+      const card = BY_ID.get(link.getAttribute('href').split('/').pop());
+      if (card) { event.preventDefault(); openCardModal({ card }, null); }
+    } else if (event.target === $('#ficha-modal')) {
+      const rect = event.target.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close();
+    }
+  });
 
   // ---------- sorteio ----------
   function randomInt(max) {
@@ -236,13 +282,12 @@
     cards.forEach((item, index) => row.push({ ...item, posicao: spread.posicoes[index][L()] }));
     const slots = row.map((item, index) => h('li', { class: 'slot' + (item.sig ? ' slot-sig' : ''), style: `--i:${index}` },
       h('p', { class: 'posicao', text: item.posicao }),
-      h('div', { class: 'virar' + (item.invertida ? ' invertida' : '') },
+      h('button', { type: 'button', class: 'virar carta-detalhes' + (item.invertida ? ' invertida' : ''), 'aria-haspopup': 'dialog', 'aria-label': t('abrir_detalhes') + ': ' + item.card.nome + ' (' + t(item.invertida ? 'invertida' : 'direita') + ')', onclick: event => openCardModal(item, event.currentTarget) },
         h('img', { class: 'face', src: img(item.card), alt: `${item.card.nome}${item.invertida ? ' (' + t('invertida') + ')' : ''}`, width: 271, height: 419 }),
         h('img', { class: 'costas', src: 'images/verso-thumb.webp', alt: '', 'aria-hidden': 'true', width: 200, height: 309 })),
       h('p', { class: 'slot-it', lang: 'it', text: item.card.nome }),
       item.invertida ? h('p', { class: 'slot-pt', text: t('invertida') }) : null,
-      tomBadge(item.invertida ? null : item.card.tom),
-      h('a', { class: 'link mini', href: '#/carta/' + item.card.id, text: t('ficha') })));
+      tomBadge(item.invertida ? null : item.card.tom)));
 
     const reading = row.filter(item => !item.sig).map(item => h('li', {},
       h('h4', {}, h('span', { class: 'rot', text: item.posicao + ' — ' }), h('span', { lang: 'it', text: item.card.nome }), item.invertida ? ` (${t('invertida')})` : ''),
@@ -266,6 +311,7 @@
     out.replaceChildren(...[
       pergunta ? h('p', { class: 'pergunta-eco' }, '«', pergunta, '»') : null,
       h('ol', { class: 'linha-cartas', 'data-tipo': type }, slots),
+      h('p', { class: 'mini carta-dica', text: t('carta_dica') }),
       h('section', { class: 'moldura leitura', 'aria-labelledby': 'lt-t' },
         h('header', { class: 'bloco-topo' }, h('h3', { id: 'lt-t', text: t('leitura_tradicao') }), seal('tradicao'), seal('curadoria')),
         tones.length === cards.length ? h('p', { class: 'tom-geral' }, h('span', { class: 'rot', text: t('tom_geral') + ': ' }), tomBadge(dominant, false), ` (${tones.length})`) : h('p',{class:'mini',text:t('tom_contextual')}),
@@ -284,6 +330,7 @@
     const pergunta = $('#pergunta').value.trim().slice(0, 800);
     lastDraw = { type, classic, significador, pergunta, cards: draw(type, classic, significador) };
     renderDraw(lastDraw);
+    $('#galeria-retorno').hidden = false;
     $('#resultado').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
 
