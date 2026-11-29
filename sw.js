@@ -1,5 +1,5 @@
 /* Service worker: núcleo em pré-cache, imagens em cache sob demanda. Troque VERSION a cada release. */
-const VERSION = 'sibilla-v0.3.1';
+const VERSION = 'sibilla-v0.3.2';
 const CORE = [
   './', 'index.html', 'manifest.json', 'css/styles.css',
   'js/config.js', 'js/cards.js', 'js/i18n.js', 'js/accessibility.js', 'js/app.js',
