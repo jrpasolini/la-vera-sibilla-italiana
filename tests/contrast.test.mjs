@@ -42,3 +42,8 @@ test('selos de tom, botões e chips: marfim sobre fundo sólido ≥ 4,5:1', () =
   for (const bg of ['#2F5D46', '#755A14', '#A8321F', '#93291A', '#1F2F4A']) assert.ok(ratio('#FBF4E2', bg) >= 4.5, bg);
   assert.ok(ratio('#4A3608', '#D9B45A') >= 4.5, 'letra da roseta');
 });
+
+
+test('Pergamena: cores dos letreiros em fundo de cabeçalho nos dois temas', () => {
+  for (const [fg,bg] of [['#983B26','#FAF3E2'],['#2F5D46','#FAF3E2'],['#F2A18A','#2D2820'],['#8CC5A4','#2D2820']]) assert.ok(ratio(fg,bg)>=4.5, fg);
+});
