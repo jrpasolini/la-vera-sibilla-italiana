@@ -157,7 +157,6 @@
     const index = CARDS.indexOf(card);
     const prev = CARDS[(index - 1 + CARDS.length) % CARDS.length];
     const next = CARDS[(index + 1) % CARDS.length];
-    const suit = card.naipe ? SUITS.get(card.naipe) : null;
     const blocks = [...card.blocos].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
     const printed = h('div', { class: 'impresso' },
       h('h3', { class: 'sobretitulo', text: t('impresso') }),
@@ -166,11 +165,6 @@
       h('p', { class: 'impresso-linha' }, h('span', { class: 'rot', text: t('impresso_lados') }),
         h('span', { lang: 'de', text: card.impresso.de }), ' · ', h('span', { lang: 'en', text: card.impresso.en }), ' · ', h('span', { lang: 'fr', text: card.impresso.fr })),
       seal('tradicao'));
-    const modern = suit ? h('details', { class: 'moderna' },
-      h('summary', { text: t('moderna') }),
-      h('p', { class: 'aviso', text: '⚠ ' + t('moderna_aviso') }),
-      h('dl', {}, h('dt', { text: t('elemento') }), h('dd', { text: suit['elemento_' + L()] }), h('dt', { text: t('signos') }), h('dd', { text: suit['signos_' + L()] })),
-      seal('curadoria')) : null;
     view.replaceChildren(
       h('nav', { class: 'ficha-nav', 'aria-label': 'Navegação entre cartas' },
         h('a', { href: '#/galeria', class: 'link', text: '← ' + t('voltar') }),
@@ -187,8 +181,7 @@
           h('div', { class: 'linha-tom' }, card.tom ? h('span', { class: 'rot', text: t('tom') + ':' }) : null, tomBadge(card.tom), h('span', { class: 'palavras', text: words(card) })),
           h('div', { class: 'legenda-selos' }, seal('tradicao'), h('span', { class: 'mini', text: t('tradicao_desc') }), seal('curadoria'), h('span', { class: 'mini', text: t('curadoria_desc') })),
           printed,
-          ...blocks.map(b => renderBlock(card, b)),
-          modern)));
+          ...blocks.map(b => renderBlock(card, b)))));
     document.title = `${card.nome} — La Vera Sibilla Italiana`;
   }
 
@@ -350,8 +343,8 @@
       h('p', {}, seal('tradicao'), ' ', pt ? 'Lacre vermelho: o que está impresso na carta (legendas, nomes) ou vem da tradição da Vera Sibilla, com a fonte indicada.' : 'Red wax seal: what is printed on the card or comes from the Vera Sibilla tradition, with its source.'),
       h('p', {}, seal('curadoria'), ' ', pt ? 'Selo dourado: texto do projeto — descrição da cena, essência, áreas da vida, conselho e cuidados de leitura.' : 'Gold seal: project text — scene, essence, areas of life, advice and reading cautions.'),
       h('p', {}, seal('curadoria', true), ' ', pt ? 'Quando o baralho impresso e a Vera Sibilla clássica divergem, mostramos as duas leituras; vale o nome impresso.' : 'When the printed deck and the classic Vera Sibilla differ, both readings are shown; the printed name prevails.'),
-      p(pt ? 'Cristais, ervas, cabala e planetas por carta não existem nessa tradição e foram deixados de fora. Elementos e signos por naipe aparecem só como «leitura moderna», com aviso.'
-        : 'Crystals, herbs, kabbalah and planets per card do not exist in this tradition and were left out. Elements and signs by suit appear only as a labelled «modern reading».'),
+      p(pt ? 'Cristais, ervas, cabala, planetas, elementos e signos astrológicos não integram a proposta de leitura deste projeto e foram deixados de fora.'
+        : 'Crystals, herbs, kabbalah, planets, elements and astrological signs are outside this project’s reading approach and have been left out.'),
       h('h2', { text: pt ? 'Cuidados' : 'Care' }),
       p(pt ? 'As cartas são um instrumento de reflexão e entretenimento. Nenhuma carta — nem a Morte, nem a Doença — prevê morte, doença ou acidente. Para saúde, direito e finanças, procure profissionais.'
         : 'The cards are a tool for reflection and entertainment. No card — not Death, not Illness — predicts death, illness or accidents. For health, legal or financial matters, see a professional.'),
