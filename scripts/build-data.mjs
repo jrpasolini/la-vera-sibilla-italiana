@@ -30,6 +30,7 @@ export function workerCards() {
     palavras: card.palavras,
     palavras_invertida: card.palavras_invertida,
     essencia: { pt: blockText(card, 'essencia', 'pt'), en: blockText(card, 'essencia', 'en') },
+    essencia_invertida: { pt: blockText(card, 'essencia_invertida', 'pt'), en: blockText(card, 'essencia_invertida', 'en') },
     pessoa: blockText(card, 'pessoa', 'pt'),
     cuidado: blockText(card, 'como_nao_ler', 'pt')
   }));
