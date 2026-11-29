@@ -1,14 +1,14 @@
 # La Vera Sibilla Italiana
 
-PWA de cartomancia italiana da **Vera Sibilla**: 52 cartas em quatro naipes e 4 cartas de consulente, tiragens de **1, 3 e 5 cartas** com **significador** opcional, fichas completas em português (EN parcial) e leitura por IA no Worker próprio **`sibilla-ai`** (Gemma → Llama, narração ElevenLabs). Projeto irmão do [pocket-oracle](https://github.com/jrpasolini/pocket-oracle), de quem herda a arquitetura.
+PWA de cartomancia italiana da **Vera Sibilla**: 52 cartas em quatro naipes e 4 cartas de consulente, tiragens de **1, 2, 3, 5 e 7 cartas** com **significador** opcional, fichas completas em português (EN parcial) e leitura por IA no Worker próprio **`sibilla-ai`** (Gemma → Llama, narração ElevenLabs). Projeto irmão do [pocket-oracle](https://github.com/jrpasolini/pocket-oracle), de quem herda a arquitetura.
 
 > Entretenimento e reflexão. Nenhuma carta prevê morte, doença ou acidente — nem a Morte, nem a Doença. Para saúde, direito e finanças, procure profissionais.
 
 ## O que tem
 
-- **Baralho canônico:** edição Modiano (Trieste). Valem os nomes, a numeração e as legendas impressas (ex.: 29 *Alterigia*, 11 *Lo Amante*, 12 *La Amante*). Os nomes das cartas aparecem sempre em italiano, como no baralho; o restante do app está em português. As 4 consulentes (53–56) são só significadores, fora do sorteio.
+- **Baralho canônico:** edição Modiano (Trieste). Valem os nomes, a numeração e as legendas impressas (ex.: 29 *Alterigia*, 11 *Lo Amante*, 12 *La Amante*). Os nomes das cartas aparecem sempre em italiano, como no baralho; o restante do app está em português. As 4 consulentes podem ser sorteadas, sempre direitas; o significador escolhido é reservado. Nas tiragens de 5 e 7 a escolha é opcional.
 - **Fichas com origem marcada:** cada bloco traz `origem: tradicao | curadoria` e um selo — **lacre vermelho = Tradição** (legenda impressa, Vera Sibilla clássica, estações, vizinhas), **selo dourado = Curadoria** (cena, essência, áreas, conselho, «como não ler»). Divergências entre o baralho impresso e a Vera Sibilla clássica aparecem com o selo «divergência»; vale o nome impresso.
-- **Invertidas desligadas por padrão**; «modo clássico» liga.
+- **Diritto e Rovescio** padrão, Solo Diritto opcional.
 - **Tom da carta** (Favorável / Neutra / Desafiadora) em vez de sim/não. O tom em si (ex.: o tom geral da tiragem) aparece no masculino: favorável, neutro, desafiador.
 - Estações por naipe (tradição popular). Sem associações astrológicas de elementos ou signos por naipe na interface. Sem cristais, ervas, cabala nem loteria (os números do Lotto impressos na carta ficam fora do app).
 - Visual «Ottocento italiano», temas Giorno (claro) e Sera (escuro), contraste AA testado; leitura em voz alta do navegador; PWA offline.
@@ -22,7 +22,7 @@ js/config.js                         URL do Worker (vazia = IA desligada)
 js/cards.js                          GERADO a partir de data/ (não editar)
 js/i18n.js, js/app.js, js/accessibility.js
 data/cartas.json                     FONTE ÚNICA das 56 fichas
-data/tiragens.json                   posições das tiragens 1/3/5
+data/tiragens.json                   posições das tiragens 1/2/3/5/7
 images/cards, images/thumbs          WebP (cartas ~270–540 px, miniaturas 200 px)
 fonts/                               Cormorant, Cinzel, Pinyon (WOFF subset) e Lora (TTF) — OFL
 cloudflare-worker.js                 entrada do Worker sibilla-ai
@@ -57,3 +57,10 @@ Ver [DEPLOY.md](DEPLOY.md).
 ## English (short)
 
 Italian cartomancy PWA (Vera Sibilla, Modiano edition): 52 cards + 4 querent cards, 1/3/5-card spreads with optional significator, Portuguese card notes (partial English), tradition/curation seals on every text block, and an AI reading through the `sibilla-ai` Cloudflare Worker. The code is MIT; **the card art has its own rights** and is not MIT-licensed. Run `npm test` and `npm run serve`.
+
+## Referências e limites
+
+- Sofia Rito, *Segredos do Baralho Vera Sibilla Italiana*, ISBN 978-989-564-498-8, pp. 15–16 e 20–28; Settenaria consta no índice (p. 182), capítulo indisponível na amostra.
+- Samanta Madeo (2018), *Vera Sibilla Italiana & Gypsy Oracle Cards*, ISBN 9798605848004, PDF pp. 123–125 (combinação), 127/129 (3/5), 136–137 (significador). As duas obras tratam de 52 cartas. Comparação inicial nas três primeiras fichas; demais pendentes de revisão individual.
+- Settenaria: centro e espelhos, variante própria baseada em https://it.scribd.com/document/905794068/Le-Sibille-Di-Cristina-Metodi-Di-Lettura-2 e https://www.thewitchcraft.it/come-si-leggono-le-sibille. Não corresponde necessariamente ao método de Rito.
+- A inclusão das quatro cartas especiais e duas cartas é curadoria própria. Não distribuir os PDFs. Prioridade às legendas Modiano; avessos são sínteses próprias das legendas.
