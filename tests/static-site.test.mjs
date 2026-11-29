@@ -86,3 +86,16 @@ test('fichas sem seção astrológica e imagens sem margem branca externa', () =
   assert.match(css, /\.ficha-arte img, \.miniatura img, \.virar \.face\s*\{[^}]*clip-path: inset\(/);
   assert.doesNotMatch(css, /\.ficha-arte img\s*\{[^}]*border:\s*[1-9]/);
 });
+
+
+test('Codice Fiorentino: medalhões, seleção nativa e métodos de orientação', () => {
+  const app = read('js/app.js'), html = read('index.html'), css = read('css/styles.css');
+  assert.match(app, /spread\.nome\.pt\.split\(' — '\)\[0\]/);
+  assert.match(app, /class: 'medalhao'/);
+  assert.match(html, /name="orientacao" id="classico" value="both" checked/);
+  assert.match(html, /name="orientacao" value="upright"/);
+  assert.match(app, /const classic = \$\('#classico'\)\.checked/);
+  assert.match(css, /\.opcao:has\(input:focus-visible\)/);
+  assert.match(css, /\.metodo-opcao:has\(input:checked\)/);
+  assert.match(css, /--divisoria-svg:/);
+});
