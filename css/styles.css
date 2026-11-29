@@ -122,7 +122,7 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
 .slot-sig { padding-right: 1rem; border-right: 2px dotted var(--linha); }
 .posicao { font-family: Cinzel, serif; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ouro-texto); margin: 0; min-height: 2.2em; display: flex; align-items: end; }
 .virar { position: relative; width: 100%; aspect-ratio: 271 / 419; perspective: 900px; }
-.virar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; box-shadow: 0 6px 14px var(--sombra); backface-visibility: hidden; transition: transform .7s cubic-bezier(.3,.7,.2,1); transition-delay: calc(var(--i) * 140ms); }
+.virar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 7px var(--sombra)); backface-visibility: hidden; transition: transform .7s cubic-bezier(.3,.7,.2,1); transition-delay: calc(var(--i) * 140ms); }
 .virar .face { transform: rotateY(180deg); }
 .virar .costas { transform: rotateY(0); }
 .virar.aberta .face { transform: rotateY(0); }
@@ -162,9 +162,9 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
 [data-theme='sera'] .chip[aria-pressed='true'] { background: #A8321F; border-color: #A8321F; }
 .busca { display: block; max-width: 28rem; margin: 0 auto 1.4rem; }
 .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.1rem; }
-.miniatura { display: grid; gap: .1rem; text-decoration: none; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); padding: .5rem; position: relative; transition: transform .15s; }
-.miniatura:hover { transform: translateY(-3px); box-shadow: 0 8px 16px var(--sombra); }
-.miniatura img { border-radius: 4px; aspect-ratio: 200 / 309; object-fit: cover; }
+.miniatura { display: grid; gap: .1rem; text-decoration: none; color: var(--tinta); background: transparent; padding: .5rem; position: relative; transition: transform .15s; }
+.miniatura:hover { transform: translateY(-3px); }
+.miniatura img { width: 100%; aspect-ratio: 200 / 309; object-fit: contain; filter: drop-shadow(0 3px 5px var(--sombra)); }
 .mini-num { position: absolute; top: .2rem; right: .2rem; background: #A8321F; color: #FBF4E2; font: 700 .75rem Cinzel, serif; border-radius: 999px; min-width: 1.6rem; height: 1.6rem; display: grid; place-items: center; }
 .mini-it { font-family: Cormorant, serif; font-style: italic; font-size: 1.15rem; line-height: 1.1; margin-top: .35rem; }
 .mini-naipe { font-family: Cinzel, serif; font-size: .7rem; letter-spacing: .05em; color: var(--ouro-texto); }
@@ -175,7 +175,7 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
 .ficha-setas { display: flex; gap: 1rem; }
 .ficha { display: grid; grid-template-columns: minmax(14rem, 22rem) 1fr; gap: 2rem; align-items: start; }
 .ficha-arte { margin: 0; position: sticky; top: 6rem; }
-.ficha-arte img { width: 100%; border-radius: 10px; box-shadow: 0 10px 24px var(--sombra); border: 6px solid var(--superficie); outline: 1px solid var(--linha); }
+.ficha-arte img { width: 100%; filter: drop-shadow(0 6px 10px var(--sombra)); }
 .ficha-arte figcaption { margin-top: .5rem; text-align: center; }
 .nome-it { font-style: italic; font-size: clamp(2.4rem, 4vw + 1rem, 3.4rem); color: var(--carminio); margin: 0; }
 .linha-tom { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
@@ -204,7 +204,7 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
 /* ---------- sobre ---------- */
 .texto { max-width: 50rem; margin: 0 auto; }
 .sobre-baralho { display: flex; gap: 1rem; justify-content: center; margin: 0 0 1rem; }
-.sobre-baralho img { max-width: 45%; border-radius: 8px; box-shadow: 0 6px 14px var(--sombra); }
+.sobre-baralho img { max-width: 45%; filter: drop-shadow(0 5px 7px var(--sombra)); }
 
 .rodape { text-align: center; padding: 1.5rem 1rem 2.5rem; border-top: 3px double var(--linha); color: var(--tinta-suave); }
 .rodape p { margin: .2rem 0; }
