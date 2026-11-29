@@ -1,4 +1,4 @@
-/* La Vera Sibilla Italiana — visual «Ottocento italiano».
+/* La Vera Sibilla Italiana — Codice della Sibilla — Fiorentino.
  * Tokens de cor com contraste AA conferido em tests/contrast.test.mjs.
  * Papel #F2E6CC · tinta #2B1D14 · carminio #A8321F · verde veneziano #2F5D46 ·
  * azul-noite #1F2F4A · ouro-texto #755A14 · ouro (só decorativo) #C49A3A. */
@@ -10,37 +10,37 @@
 @font-face { font-family: 'Lora'; src: url('../fonts/lora-600.ttf') format('truetype'); font-weight: 600; font-display: swap; }
 
 :root {
-  --papel: #F2E6CC;
-  --papel-2: #EADBB8;
-  --superficie: #FBF4E2;
-  --tinta: #2B1D14;
-  --tinta-suave: #4A3727;
-  --carminio: #A8321F;
-  --carminio-escuro: #7A2214;
+  --papel: #EEE5CE;
+  --papel-2: #E6D8BA;
+  --superficie: #FAF3E2;
+  --tinta: #503C2B;
+  --tinta-suave: #665237;
+  --carminio: #823E2E;
+  --carminio-escuro: #683021;
   --verde: #2F5D46;
   --azul: #1F2F4A;
   --ouro-texto: #755A14;
-  --ouro: #C49A3A;
+  --ouro: #9B7E48;
   --terracota: #B8643C;
-  --marfim: #FBF4E2;
-  --linha: #C9B48A;
+  --marfim: #FAF3E2;
+  --linha: #BD9C61;
   --sombra: rgba(43, 29, 20, .18);
   --foco: #1F2F4A;
-  --raio: 6px;
+  --raio: 9px;
   color-scheme: light;
 }
 [data-theme='sera'] {
-  --papel: #14100D;
-  --papel-2: #1B1511;
-  --superficie: #211913;
+  --papel: #211E19;
+  --papel-2: #352E23;
+  --superficie: #2D2820;
   --tinta: #F4E8CF;
   --tinta-suave: #D9C9A8;
-  --carminio: #E0705B;
-  --carminio-escuro: #E0705B;
+  --carminio: #E0A369;
+  --carminio-escuro: #E0A369;
   --verde: #8CC5A4;
   --azul: #A9C1E8;
   --ouro-texto: #E3B657;
-  --linha: #5A4632;
+  --linha: #655236;
   --sombra: rgba(0, 0, 0, .5);
   --foco: #E3B657;
   color-scheme: dark;
@@ -230,3 +230,93 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
 [hidden] { display: none !important; }
 .linha-cartas[data-tipo="sete"] { flex-wrap: wrap; }
 .linha-cartas[data-tipo="sete"] .slot { min-width: min(6.5rem, 40vw); }
+
+/* ---------- Codice della Sibilla — Fiorentino: reusable ornamental system ---------- */
+:root {
+  --ornamento: #9B7E48;
+  --selecionado: #EFDFBC;
+  --botao-fundo: #813E2C;
+  --botao-hover: #683021;
+  --medalhao-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%2072%22%20fill%3D%22none%22%20stroke%3D%22black%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2236%22%20r%3D%2233%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2236%22%20r%3D%2227%22%20stroke-width%3D%22.7%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(0%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(22.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(45%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(67.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(90%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(112.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(135%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(157.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(180%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(202.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(225%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(247.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(270%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(292.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(315%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(337.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2236%22%20r%3D%2219%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M100%202V8M100%2064V70M66%2036H72M128%2036H134M12%2036H62M138%2036H188M19%2036Q35%2021%2054%2036Q35%2051%2019%2036M181%2036Q165%2021%20146%2036Q165%2051%20181%2036%22%20stroke-width%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2236%22%20r%3D%226%22%20stroke-width%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%22164%22%20cy%3D%2236%22%20r%3D%226%22%20stroke-width%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+  --canto-esq: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M3%2042V3H42M9%2035V9H35M9%2024Q26%2026%2024%209M12%2012C36%205%2038%2029%2022%2026C8%2023%2022%2010%2029%2016%22%20stroke-width%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M12%2025Q24%2039%2034%2027Q21%2022%2012%2025M24%2012Q39%2024%2027%2034Q22%2021%2024%2012%22%20stroke-width%3D%22.75%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+  --canto-dir: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%20stroke%3D%22black%22%3E%3Cg%20transform%3D%22translate(44%200)%20rotate(90)%22%3E%3Cpath%20d%3D%22M3%2042V3H42M9%2035V9H35M9%2024Q26%2026%2024%209M12%2012C36%205%2038%2029%2022%2026C8%2023%2022%2010%2029%2016%22%20stroke-width%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M12%2025Q24%2039%2034%2027Q21%2022%2012%2025M24%2012Q39%2024%2027%2034Q22%2021%2024%2012%22%20stroke-width%3D%22.75%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --divisoria-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20440%2030%22%20fill%3D%22none%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M8%2015H185M255%2015H432%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22189%22%20cy%3D%2215%22%20r%3D%221.5%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%22251%22%20cy%3D%2215%22%20r%3D%221.5%22%20fill%3D%22black%22%2F%3E%3Cpath%20d%3D%22M220%202C207%2010%20210%2015%20220%2019C230%2015%20233%2010%20220%202M220%2019Q203%201%20194%2015Q204%2026%20220%2019M220%2019Q237%201%20246%2015Q236%2026%20220%2019M220%2019V28%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-theme='sera'] { --ornamento: #BC995C; --selecionado: #483326; --botao-fundo: #A74732; --botao-hover: #923925; }
+.medalhao { display: grid; place-items: center; position: relative; width: 100%; max-width: 12rem; aspect-ratio: 200 / 72; color: var(--ouro-texto); isolation: isolate; }
+.medalhao::before { content: ''; position: absolute; inset: 0; background: currentColor; mask: var(--medalhao-svg) center / contain no-repeat; pointer-events: none; }
+.medalhao-numero { position: relative; z-index: 1; background: var(--papel); border-radius: 50%; width: 17%; aspect-ratio: 1; display: grid; place-items: center; font: 600 clamp(.7rem, 2.2vw, 1.15rem)/1 Cinzel, serif; }
+.marca-medalhao { width: 4rem; flex: none; aspect-ratio: 1; }
+.marca-medalhao::before { mask-size: auto 100%; }
+.marca-medalhao .medalhao-numero { width: 46%; font-size: 1rem; }
+.divisoria, .cabecalho h1::after, .rodape::before, .texto h2::before, .ia h3::after, .leitura .bloco-topo::after {
+  content: ''; display: block; width: min(100%, 30rem); height: 2rem; margin: .5rem auto; background: var(--ornamento); mask: var(--divisoria-svg) center / contain no-repeat; pointer-events: none;
+}
+.cabecalho h1::after { margin: .65rem auto; }
+.rodape::before { margin-top: 0; }
+.form-titulo { text-align: center; margin: 0; font-size: 2rem; font-weight: 600; }
+.moldura { position: relative; padding: 1.8rem; box-shadow: 0 4px 13px var(--sombra); }
+.moldura::before, .moldura::after {
+  content: ''; position: absolute; left: 5px; right: 5px; height: 2.3rem; background: var(--ornamento);
+  mask: var(--canto-esq) left top / 2.3rem 2.3rem no-repeat, var(--canto-dir) right top / 2.3rem 2.3rem no-repeat;
+  pointer-events: none;
+}
+.moldura::before { top: 5px; }
+.moldura::after { bottom: 5px; transform: rotate(180deg); }
+.opcoes { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .65rem; }
+.opcao { grid-column: span 2; display: flex; position: relative; flex-direction: column; align-items: center; gap: .35rem; min-width: 0; min-height: 10.6rem; text-align: center; padding: .8rem .55rem; border-radius: 8px; background: radial-gradient(ellipse at center, transparent 30%, rgba(155,126,72,.08) 100%), var(--papel); transition: transform .16s, box-shadow .16s, background .16s; }
+.opcao:nth-child(4) { grid-column: 2 / span 2; }
+.opcao:nth-child(5) { grid-column: 4 / span 2; }
+.opcao strong { display: flex; align-items: center; justify-content: center; min-height: 2.6rem; font-size: 1.3rem; line-height: 1.15; }
+.opcao small { line-height: 1.45; font-size: .88rem; }
+.opcao input, .metodo-opcao input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.opcao:hover, .metodo-opcao:hover { transform: translateY(-2px); box-shadow: 0 4px 9px var(--sombra); border-color: var(--ornamento); }
+.opcao:has(input:checked), .metodo-opcao:has(input:checked) { border-color: var(--carminio); background: var(--selecionado); box-shadow: inset 0 0 0 1px var(--carminio), inset 0 0 0 4px rgba(155,126,72,.13), 0 3px 8px var(--sombra); }
+.opcao:has(input:checked) .medalhao { color: var(--carminio); }
+.opcao:has(input:checked) .medalhao-numero { background: var(--selecionado); }
+.opcao:has(input:focus-visible), .metodo-opcao:has(input:focus-visible) { outline: 3px solid var(--foco); outline-offset: 3px; }
+.linha2 { grid-template-columns: 1fr 1fr; align-items: start; }
+.linha2[data-long='false'] { grid-template-columns: 1fr; }
+.metodo { min-width: 0; }
+.metodo-opcoes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; }
+.metodo-opcao { display: grid; gap: .2rem; align-content: center; position: relative; cursor: pointer; text-align: center; padding: .65rem .4rem; min-height: 4.5rem; border: 1px solid var(--linha); border-radius: 7px; background: var(--papel); transition: transform .16s, box-shadow .16s, background .16s; }
+.metodo-opcao strong { font-family: Cormorant, serif; font-size: 1.18rem; line-height: 1.15; }
+.metodo-opcao small { color: var(--tinta-suave); font-size: .8rem; line-height: 1.3; }
+.botao { background: var(--botao-fundo); color: #FBF4E2; border: 1px solid #D6BD89; outline: 1px solid var(--botao-fundo); outline-offset: 2px; box-shadow: 0 4px 0 rgba(64,32,15,.25); text-wrap: balance; }
+.botao:hover:not(:disabled) { background: var(--botao-hover); }
+.botao:focus-visible { outline: 3px solid var(--foco); outline-offset: 4px; }
+.botao.secundario { background: transparent; border-color: var(--ornamento); outline: none; }
+.botao.secundario:hover:not(:disabled) { background: var(--papel); }
+.botao.secundario:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+#tirar::before, #tirar::after { content: '❦'; font-family: Georgia, serif; margin: 0 .45em; }
+.menu a { border-radius: 999px; }
+.bloco, .impresso { border-radius: 9px; }
+.bloco { box-shadow: 0 2px 7px rgba(64,32,15,.07); }
+.bloco-topo { padding-bottom: .45rem; border-bottom: 1px solid var(--linha); }
+.leitura .bloco-topo { border-bottom: 0; }
+.leitura .bloco-topo::after { flex: 0 0 100%; margin: .1rem auto; }
+.ia h3, .texto h2 { text-align: center; }
+.ia h3::after, .texto h2::before { height: 1.5rem; }
+.filtros .chip { border-color: var(--linha); }
+.ficha-nav { border-bottom: 1px solid var(--linha); padding-bottom: .7rem; }
+.selo-icone { filter: none; }
+@media (max-width: 760px) {
+  .moldura { padding: 1.5rem 1.1rem; }
+  .linha2 { grid-template-columns: 1fr; }
+  .marca-medalhao { width: 2.6rem; }
+  .marca-medalhao .medalhao-numero { font-size: .75rem; }
+}
+@media (max-width: 520px) {
+  .opcoes { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; }
+  .opcao, .opcao:nth-child(4), .opcao:nth-child(5) { grid-column: auto; }
+  .opcao:last-child { grid-column: 1 / -1; width: calc(50% - .25rem); justify-self: center; }
+  .opcao strong { font-size: 1.14rem; }
+  .opcao small { font-size: .81rem; }
+  .opcao { min-height: 10rem; }
+  .medalhao-numero { font-size: .85rem; }
+  .marca { gap: .25rem; }
+  .marca-medalhao { display: none; }
+  #tirar::before, #tirar::after { margin: 0 .2em; }
+  #tirar { font-size: .85rem; padding: .75rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .opcao, .metodo-opcao { transition: none; } .opcao:hover, .metodo-opcao:hover { transform: none; } }
