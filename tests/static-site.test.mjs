@@ -110,3 +110,37 @@ test('Pergamena: textura local, marca acessível e título caligráfico vivo', (
   assert.match(css, /\.marca-nome[^}]*-webkit-text-stroke/);
   assert.match(css, /\.marca-medalhao[^}]*width:/);
 });
+
+
+test('ficha modal: cartas são botões, não links de catálogo, e as fichas compartilham conteúdo', () => {
+  const app = read('js/app.js'), html = read('index.html'), css = read('css/styles.css');
+  assert.match(html, /<dialog id="ficha-modal"[^>]*aria-labelledby="ficha-modal-titulo"/);
+  assert.match(app, /h\('button', \{ type: 'button', class: 'virar carta-detalhes'/);
+  assert.match(app, /onclick: event => openCardModal\(item, event.currentTarget\)/);
+  assert.match(app, /cardContent\(item.card, item\)/);
+  assert.match(app, /cardContent\(card\)\);/);
+  assert.doesNotMatch(app, /href: '#\/carta\/' \+ item.card.id, text: t\('ficha'\)/);
+  assert.match(css, /\.ficha-modal::backdrop/);
+  assert.match(css, /\.ficha-invertida img \{ transform: rotate\(180deg\)/);
+});
+
+test('ficha modal não recria resultado nem aciona sorteio: preserva estado, posição e foco', () => {
+  const app = read('js/app.js');
+  const modal = app.slice(app.indexOf('  let modalTrigger'), app.indexOf('  // ---------- sorteio'));
+  assert.doesNotMatch(modal, /renderDraw\(|doDraw\(|lastDraw\s*=|location.hash\s*=/);
+  const calls = [], trigger = { focus: opts => calls.push(['focus', opts]) };
+  const card = { nome: 'Nemico' }, item = { card, invertida: true, posicao: 'O tom do dia' };
+  const dialog = { open: false, addEventListener: (name, fn) => { dialog['on'+name] = fn; }, showModal() { this.open=true; calls.push('show'); }, close() { this.open=false; this.onclose(); } };
+  const body = { replaceChildren: content => calls.push(content), scrollTop: 99 };
+  const close = { addEventListener: () => {}, focus: () => calls.push('close focus') };
+  const title = {};
+  const elements = { '#ficha-modal':dialog, '#ficha-modal-corpo':body, '#ficha-modal-fechar':close, '#ficha-modal-titulo':title };
+  const win = { scrollY: 480, scrollTo:(x,y)=>calls.push(['scroll',x,y]) };
+  const open = new Function('$','t','cardContent','window','currentView','BY_ID',modal+'return openCardModal;')(sel=>elements[sel], k=>k, (c,it)=>({c,it}),win,'tiragem',new Map());
+  open(item,trigger);
+  assert.equal(dialog.open,true);
+  assert.deepEqual(calls[0],{c:card,it:item});
+  assert.equal(body.scrollTop,0);
+  dialog.close();
+  assert.deepEqual(calls.slice(-2),[['scroll',0,480],['focus',{preventScroll:true}]]);
+});
