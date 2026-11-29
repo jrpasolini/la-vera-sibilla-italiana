@@ -12,7 +12,6 @@
   const CARDS = DATA.cartas;
   const BY_ID = new Map(CARDS.map(card => [card.id, card]));
   const SUITS = new Map(DATA.naipes.map(suit => [suit.id, suit]));
-  const DECK = CARDS.filter(card => !card.consulente);
   const QUERENTS = CARDS.filter(card => card.consulente);
 
   // ---------- utilitários de DOM ----------
@@ -129,7 +128,7 @@
   }
 
   // ---------- ficha ----------
-  const ORDER = ['legenda', 'cena', 'essencia', 'pessoa', 'vera_sibilla', 'divergencia', 'areas', 'tempo', 'vizinhas', 'conselho', 'como_nao_ler', 'significador'];
+  const ORDER = ['legenda', 'cena', 'essencia', 'essencia_invertida', 'bibliografia', 'pessoa', 'vera_sibilla', 'divergencia', 'areas', 'tempo', 'vizinhas', 'conselho', 'como_nao_ler', 'significador'];
   function renderBlock(card, b) {
     const english = L() === 'en';
     const hasLang = !english || (typeof b.texto.en === 'string');
@@ -197,9 +196,9 @@
     for (let i = copy.length - 1; i > 0; i -= 1) { const j = randomInt(i + 1); [copy[i], copy[j]] = [copy[j], copy[i]]; }
     return copy;
   }
-  function draw(type, classic) {
+  function draw(type, classic, significador) {
     const count = DATA.tiragens[type].posicoes.length;
-    return shuffle(DECK).slice(0, count).map(card => ({ card, invertida: classic ? randomInt(2) === 1 : false }));
+    return shuffle(CARDS.filter(card => card.id !== significador?.id)).slice(0, count).map(card => ({ card, invertida: classic && !card.consulente && randomInt(2) === 1 }));
   }
   function isTraditionalPair(a, b) {
     const va = block(a, 'vizinhas'); const vb = block(b, 'vizinhas');
@@ -209,13 +208,20 @@
   let lastDraw = null;
   function setupForm() {
     const types = $('#tipos');
-    types.replaceChildren(...Object.entries(DATA.tiragens).map(([id, spread], index) =>
-      h('label', { class: 'opcao' }, h('input', { type: 'radio', name: 'tipo', value: id, checked: index === 1 }),
+    const chosen = types.querySelector('input:checked')?.value || 'tres';
+    types.replaceChildren(...Object.entries(DATA.tiragens).map(([id, spread]) =>
+      h('label', { class: 'opcao' }, h('input', { type: 'radio', name: 'tipo', value: id, checked: id === chosen }),
         h('span', {}, h('strong', { text: spread.nome[L()] }), h('small', { text: spread.descricao[L()] })))));
     const select = $('#significador');
     const current = select.value;
     select.replaceChildren(h('option', { value: '', text: t('sem_significador') }), ...QUERENTS.map(card => h('option', { value: card.id, text: card.nome })));
     select.value = current || '';
+    syncSignificator();
+  }
+  function syncSignificator() {
+    const enabled = ['cinco','sete'].includes($('#tipos').querySelector('input:checked')?.value);
+    const select = $('#significador'); select.disabled = !enabled; select.closest('label').hidden = !enabled;
+    if (!enabled) select.value = '';
   }
 
   function renderDraw(state) {
@@ -232,24 +238,23 @@
         h('img', { class: 'costas', src: 'images/verso-thumb.webp', alt: '', 'aria-hidden': 'true', width: 200, height: 309 })),
       h('p', { class: 'slot-it', lang: 'it', text: item.card.nome }),
       item.invertida ? h('p', { class: 'slot-pt', text: t('invertida') }) : null,
-      tomBadge(item.card.tom),
+      tomBadge(item.invertida ? null : item.card.tom),
       h('a', { class: 'link mini', href: '#/carta/' + item.card.id, text: t('ficha') })));
 
-    const reading = row.map(item => h('li', {},
+    const reading = row.filter(item => !item.sig).map(item => h('li', {},
       h('h4', {}, h('span', { class: 'rot', text: item.posicao + ' — ' }), h('span', { lang: 'it', text: item.card.nome }), item.invertida ? ` (${t('invertida')})` : ''),
       h('p', { class: 'palavras', text: words(item.card, item.invertida) }),
-      h('p', { lang: L() === 'en' && !block(item.card, 'essencia').texto.en ? 'pt-BR' : null, text: blockText(block(item.card, 'essencia')) })));
+      h('p', { text: blockText(block(item.card, item.invertida ? 'essencia_invertida' : 'essencia')) })));
 
     const pairs = [];
-    for (let i = 0; i < row.length - 1; i += 1) pairs.push([row[i].card, row[i + 1].card]);
-    const pairList = pairs.map(([a, b]) => h('li', { class: 'par' },
-      h('span', { lang: 'it', text: a.nome }), ' + ', h('span', { lang: 'it', text: b.nome }), ': ',
-      h('span', { class: 'palavras', text: `${words(a)} ↔ ${words(b)}` }),
-      isTraditionalPair(a, b) ? seal('tradicao') : null));
+    for (let i = 0; i < cards.length - 1; i += 1) pairs.push([cards[i], cards[i+1], false]);
+    if (type === 'sete') for (let i=0;i<3;i++) pairs.push([cards[i],cards[6-i],true]);
+    const pairList = pairs.map(([a,b,mirror]) => h('li',{class:'par'}, mirror ? t('espelho') + ': ' : '', h('span',{lang:'it',text:a.card.nome}), ' + ', h('span',{lang:'it',text:b.card.nome}), ': ', h('span',{class:'palavras',text:`${words(a.card,a.invertida)} ↔ ${words(b.card,b.invertida)}`}), !mirror && !a.invertida && !b.invertida && isTraditionalPair(a.card,b.card) ? seal('tradicao') : null));
 
-    const tones = cards.map(item => item.card.tom).filter(Boolean);
+    const tones = cards.filter(item=>!item.invertida).map(item => item.card.tom).filter(Boolean);
     const count = key => tones.filter(x => x === key).length;
-    const dominant = ['favoravel', 'neutro', 'desafiador'].sort((a, b) => count(b) - count(a))[0];
+    const ranked = ['favoravel','neutro','desafiador'].sort((a,b)=>count(b)-count(a));
+    const dominant = count(ranked[0]) > count(ranked[1]) ? ranked[0] : 'neutro';
 
     const aiBox = h('section', { class: 'moldura ia', 'aria-labelledby': 'ia-t' }, h('h3', { id: 'ia-t', text: t('ia_titulo') }));
     if (!CONFIG.workerUrl) aiBox.append(h('p', { class: 'mini', text: t('ia_off') }));
@@ -260,7 +265,7 @@
       h('ol', { class: 'linha-cartas', 'data-tipo': type }, slots),
       h('section', { class: 'moldura leitura', 'aria-labelledby': 'lt-t' },
         h('header', { class: 'bloco-topo' }, h('h3', { id: 'lt-t', text: t('leitura_tradicao') }), seal('tradicao'), seal('curadoria')),
-        h('p', { class: 'tom-geral' }, h('span', { class: 'rot', text: t('tom_geral') + ': ' }), tomBadge(dominant, false), ` (${tones.length})`),
+        tones.length === cards.length ? h('p', { class: 'tom-geral' }, h('span', { class: 'rot', text: t('tom_geral') + ': ' }), tomBadge(dominant, false), ` (${tones.length})`) : h('p',{class:'mini',text:t('tom_contextual')}),
         h('ol', { class: 'leitura-lista' }, reading),
         pairs.length ? h('div', { class: 'vizinhanca' }, h('h4', { text: t('vizinhanca') }), h('p', { class: 'mini', text: t('vizinhanca_nota') }), h('ul', {}, pairList)) : null),
       aiBox,
@@ -272,9 +277,9 @@
     const form = $('#form-tiragem');
     const type = form.querySelector('input[name="tipo"]:checked')?.value || 'tres';
     const classic = $('#classico').checked;
-    const significador = BY_ID.get($('#significador').value) || null;
+    const significador = ['cinco','sete'].includes(type) ? BY_ID.get($('#significador').value) || null : null;
     const pergunta = $('#pergunta').value.trim().slice(0, 800);
-    lastDraw = { type, classic, significador, pergunta, cards: draw(type, classic) };
+    lastDraw = { type, classic, significador, pergunta, cards: draw(type, classic, significador) };
     renderDraw(lastDraw);
     $('#resultado').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
@@ -345,6 +350,9 @@
       h('p', {}, seal('curadoria', true), ' ', pt ? 'Quando o baralho impresso e a Vera Sibilla clássica divergem, mostramos as duas leituras; vale o nome impresso.' : 'When the printed deck and the classic Vera Sibilla differ, both readings are shown; the printed name prevails.'),
       p(pt ? 'Cristais, ervas, cabala, planetas, elementos e signos astrológicos não integram a proposta de leitura deste projeto e foram deixados de fora.'
         : 'Crystals, herbs, kabbalah, planets, elements and astrological signs are outside this project’s reading approach and have been left out.'),
+      h('h2', { text: pt ? 'Referências' : 'References' }),
+      p('Sofia Rito — Segredos do Baralho Vera Sibilla Italiana (ISBN 978-989-564-498-8); Samanta Madeo — Vera Sibilla Italiana & Gypsy Oracle Cards (2018, ISBN 9798605848004).'),
+      p(pt ? 'A extensão do significador ao Modiano de 56 cartas, a leitura de duas cartas e a Settenaria com espelhos são adaptações do projeto. As legendas Modiano têm prioridade.' : 'The 56-card Modiano significator extension, two-card spread and mirrored Settenaria are project adaptations. Modiano captions take priority.'),
       h('h2', { text: pt ? 'Cuidados' : 'Care' }),
       p(pt ? 'As cartas são um instrumento de reflexão e entretenimento. Nenhuma carta — nem a Morte, nem a Doença — prevê morte, doença ou acidente. Para saúde, direito e finanças, procure profissionais.'
         : 'The cards are a tool for reflection and entertainment. No card — not Death, not Illness — predicts death, illness or accidents. For health, legal or financial matters, see a professional.'),
@@ -362,6 +370,7 @@
     if (lastDraw) renderDraw(lastDraw);
     route();
   }
+  $('#tipos').addEventListener('change', syncSignificator);
   $('#form-tiragem').addEventListener('submit', event => { event.preventDefault(); doDraw(); });
   $('#busca').addEventListener('input', () => renderGallery());
   $('#idioma').addEventListener('click', () => I.setLang(L() === 'pt' ? 'en' : 'pt'));
