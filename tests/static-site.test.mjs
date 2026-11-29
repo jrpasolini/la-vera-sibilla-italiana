@@ -73,7 +73,7 @@ test('Worker: nome sibilla-ai, binding AI e nenhum deploy automático', () => {
   const toml = read('wrangler.toml');
   assert.match(toml, /^name = "sibilla-ai"/m);
   assert.match(toml, /binding = "AI"/);
-  assert.match(toml, /workers_dev = false/);
+  assert.match(toml, /workers_dev = true/);
   const ci = read('.github/workflows/tests.yml');
   assert.doesNotMatch(ci, /wrangler|deploy/i);
 });
