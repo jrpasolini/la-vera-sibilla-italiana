@@ -52,7 +52,8 @@
       <form id="form-tiragem" class="moldura form" novalidate>
         <h2 class="form-titulo" lang="it">La consultazione</h2>
         <label class="campo" for="pergunta"><span data-i18n="pergunta">Sua pergunta (opcional)</span>
-          <textarea id="pergunta" maxlength="800" rows="2" data-i18n-ph="pergunta_ph" placeholder="Ex.: O que preciso saber sobre este novo trabalho?"></textarea>
+          <textarea id="pergunta" maxlength="800" rows="2" data-i18n-ph="pergunta_ph" placeholder="Ex.: Vou conseguir o que estou buscando nesta semana?" aria-describedby="pergunta-nota"></textarea>
+          <small id="pergunta-nota" data-i18n="pergunta_nota">Sem pergunta, a leitura é tradicional. Com uma pergunta, você pode solicitar a interpretação da Sibilla com IA.</small>
         </label>
         <fieldset class="campo">
           <legend data-i18n="tipo">Tiragem</legend>
