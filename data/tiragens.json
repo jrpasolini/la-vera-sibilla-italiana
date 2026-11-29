@@ -1,17 +1,134 @@
 {
- "uma": {
-  "nome": {"pt": "Carta do dia", "en": "Card of the day"},
-  "descricao": {"pt": "Uma carta para o tom do dia ou de uma pergunta simples.", "en": "One card for the tone of the day or a simple question."},
-  "posicoes": [{"pt": "O tom do dia", "en": "The tone of the day"}]
- },
- "tres": {
-  "nome": {"pt": "Três cartas", "en": "Three cards"},
-  "descricao": {"pt": "Situação, obstáculo e desenvolvimento, lidos em linha.", "en": "Situation, obstacle and development, read in a line."},
-  "posicoes": [{"pt": "Situação", "en": "Situation"}, {"pt": "Obstáculo", "en": "Obstacle"}, {"pt": "Desenvolvimento", "en": "Development"}]
- },
- "cinco": {
-  "nome": {"pt": "Cinco cartas em linha", "en": "Five cards in a line"},
-  "descricao": {"pt": "A tiragem mais próxima do jeito da Sibilla: cada carta conversa com a vizinha.", "en": "The spread closest to the Sibilla way: each card talks to its neighbour."},
-  "posicoes": [{"pt": "Abre", "en": "Opens"}, {"pt": "Precisa", "en": "Needs"}, {"pt": "Centro", "en": "Centre"}, {"pt": "Desenvolve", "en": "Unfolds"}, {"pt": "Desfecho", "en": "Outcome"}]
- }
+  "uma": {
+    "nome": {
+      "pt": "Carta singola — Uma carta",
+      "en": "Carta singola — One card"
+    },
+    "descricao": {
+      "pt": "Uma carta para o tom do dia ou de uma pergunta simples.",
+      "en": "One card for the tone of the day or a simple question."
+    },
+    "posicoes": [
+      {
+        "pt": "O tom do dia",
+        "en": "The tone of the day"
+      }
+    ]
+  },
+  "duas": {
+    "nome": {
+      "pt": "Stesa a due carte — Duas cartas",
+      "en": "Stesa a due carte — Two cards"
+    },
+    "descricao": {
+      "pt": "Situação e complemento, lidos juntos.",
+      "en": "Situation and complement, read together."
+    },
+    "posicoes": [
+      {
+        "pt": "Situação",
+        "en": "Situation"
+      },
+      {
+        "pt": "Complemento",
+        "en": "Complement"
+      }
+    ]
+  },
+  "tres": {
+    "nome": {
+      "pt": "Stesa a tre carte — Três cartas",
+      "en": "Stesa a tre carte — Three cards"
+    },
+    "descricao": {
+      "pt": "Situação, obstáculo e desenvolvimento, lidos em linha.",
+      "en": "Situation, obstacle and development, read in a line."
+    },
+    "posicoes": [
+      {
+        "pt": "Situação",
+        "en": "Situation"
+      },
+      {
+        "pt": "Obstáculo",
+        "en": "Obstacle"
+      },
+      {
+        "pt": "Desenvolvimento",
+        "en": "Development"
+      }
+    ]
+  },
+  "cinco": {
+    "nome": {
+      "pt": "Stesa a cinque carte — Cinco cartas",
+      "en": "Stesa a cinque carte — Five cards"
+    },
+    "descricao": {
+      "pt": "A tiragem mais próxima do jeito da Sibilla: cada carta conversa com a vizinha.",
+      "en": "The spread closest to the Sibilla way: each card talks to its neighbour."
+    },
+    "posicoes": [
+      {
+        "pt": "Abre",
+        "en": "Opens"
+      },
+      {
+        "pt": "Precisa",
+        "en": "Needs"
+      },
+      {
+        "pt": "Centro",
+        "en": "Centre"
+      },
+      {
+        "pt": "Desenvolve",
+        "en": "Unfolds"
+      },
+      {
+        "pt": "Desfecho",
+        "en": "Outcome"
+      }
+    ]
+  },
+  "sete": {
+    "nome": {
+      "pt": "Settenaria — Sete cartas",
+      "en": "Settenaria — Seven cards"
+    },
+    "descricao": {
+      "pt": "Núcleo central, vizinhança e pares em espelho.",
+      "en": "Central focus, neighbours and mirrored pairs."
+    },
+    "posicoes": [
+      {
+        "pt": "Contexto externo",
+        "en": "Outer context"
+      },
+      {
+        "pt": "Contexto",
+        "en": "Context"
+      },
+      {
+        "pt": "Núcleo esquerdo",
+        "en": "Left of centre"
+      },
+      {
+        "pt": "Cuore della stesa",
+        "en": "Cuore della stesa"
+      },
+      {
+        "pt": "Núcleo direito",
+        "en": "Right of centre"
+      },
+      {
+        "pt": "Desenvolvimento",
+        "en": "Development"
+      },
+      {
+        "pt": "Desfecho possível",
+        "en": "Possible outcome"
+      }
+    ]
+  }
 }
