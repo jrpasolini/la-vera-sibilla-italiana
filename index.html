@@ -74,7 +74,7 @@
         </div>
         <button type="submit" class="botao" id="tirar" data-i18n="tirar">Embaralhar e tirar</button>
       </form>
-      <div id="resultado" aria-live="polite"></div>
+      <div id="resultado" aria-live="polite" tabindex="-1"></div>
     </section>
 
     <section id="v-galeria" class="vista" hidden aria-labelledby="t-galeria">
@@ -83,6 +83,7 @@
         <h1 id="t-galeria" data-i18n="galeria_titulo">As 56 cartas</h1>
         <p class="lead" data-i18n="galeria_lead">52 cartas em quatro naipes e 4 cartas de consulente. Toque numa carta para abrir a ficha.</p>
       </div>
+      <p class="centro retorno-consulta" id="galeria-retorno" hidden><a class="link" href="#/tiragem" data-i18n="voltar_consulta">Voltar à minha tiragem</a></p>
       <div class="filtros" role="group" aria-label="Filtrar por naipe" id="filtros"></div>
       <label class="busca" for="busca"><span class="sr" data-i18n="buscar">Buscar carta</span>
         <input id="busca" type="search" data-i18n-ph="buscar_ph" placeholder="Buscar pelo nome italiano (com ou sem acento)">
@@ -100,6 +101,14 @@
       <div class="moldura texto" id="sobre-texto"></div>
     </section>
   </main>
+
+  <dialog id="ficha-modal" class="moldura ficha-modal" aria-labelledby="ficha-modal-titulo">
+    <header class="ficha-modal-topo">
+      <h2 id="ficha-modal-titulo" data-i18n="ficha_modal_titulo">Ficha da carta</h2>
+      <button type="button" class="botao secundario" id="ficha-modal-fechar" data-i18n="voltar_consulta">Voltar à minha tiragem</button>
+    </header>
+    <div id="ficha-modal-corpo" class="ficha-modal-corpo"></div>
+  </dialog>
 
   <footer class="rodape">
     <p><span aria-hidden="true">❦</span> <span data-i18n="rodape">Entretenimento e reflexão. As cartas não preveem saúde, morte nem decisões por você.</span></p>
