@@ -30,7 +30,7 @@ test('pares adjacentes e significador seguem para o modelo', () => {
 });
 
 test('modo clássico marca invertidas e usa as palavras do avesso', () => {
-  const p = W.validatePayload({ tipo: 'uma', idioma: 'pt', invertidas: true, cartas: [{ id: 'denaro', invertida: true }] });
+  const p = W.validatePayload({ tipo: 'uma', idioma: 'pt', pergunta: 'Como será minha semana?', invertidas: true, cartas: [{ id: 'denaro', invertida: true }] });
   const user = W.buildMessages(p)[1].content;
   assert.match(user, /INVERTIDA/);
   assert.match(user, /futuro, renovação/);
@@ -45,4 +45,13 @@ test('rede de segurança detecta previsões proibidas', () => {
   assert.equal(W.violatesSafety({ t: 'Death speaks of an ending that makes room.' }), false);
 });
 
-test('Settenaria: sete cartas e nove pares',()=>{const p=W.validatePayload({tipo:'sete',idioma:'pt',cartas:['casa','visita','amore','denaro','fortuna','morte','la-consultante-giovane'].map(id=>({id}))});assert.equal(p.pares.length,9);assert.deepEqual(p.pares.slice(-3),[['casa','la-consultante-giovane'],['visita','morte'],['amore','fortuna']]);assert.match(W.buildMessages(p)[1].content,/Settenaria/);});
+test('Settenaria: sete cartas e nove pares',()=>{const p=W.validatePayload({tipo:'sete',idioma:'pt',pergunta:'Como será minha semana?',cartas:['casa','visita','amore','denaro','fortuna','morte','la-consultante-giovane'].map(id=>({id}))});assert.equal(p.pares.length,9);assert.deepEqual(p.pares.slice(-3),[['casa','la-consultante-giovane'],['visita','morte'],['amore','fortuna']]);assert.match(W.buildMessages(p)[1].content,/Settenaria/);});
+
+ test('prompt interpreta a pergunta diretamente sem prometer resultados', () => {
+  const pt = W.buildMessages(payload('pt'))[0].content;
+  const en = W.buildMessages(payload('en'))[0].content;
+  assert.match(pt, /Responda diretamente à pergunta/);
+  assert.match(pt, /favorável, desafiadora ou inconclusiva/);
+  assert.match(en, /Answer the written question directly/);
+  assert.match(en, /never present a tendency as a guaranteed event/);
+ });
