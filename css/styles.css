@@ -132,7 +132,7 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
 .slot-pt { margin: 0; font-size: .92rem; color: var(--tinta-suave); }
 .tom { display: inline-block; font: 600 .72rem Cinzel, serif; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .55rem; border-radius: 999px; color: #FBF4E2; }
 .tom-favoravel { background: #2F5D46; }
-.tom-ambiguo { background: #755A14; }
+.tom-neutro { background: #755A14; }
 .tom-desafiador { background: #A8321F; }
 .leitura { max-width: 56rem; margin: 0 auto 1.5rem; }
 .leitura-lista { padding-left: 1.2rem; }

@@ -72,9 +72,9 @@
     const suit = SUITS.get(card.naipe);
     return `${card.posto[L()]} ${t('de_naipe')} ${suit[L()]} ${suit.simbolo}`;
   }
-  function tomBadge(tom) {
+  function tomBadge(tom, forCard = true) {
     if (!tom) return null;
-    return h('span', { class: 'tom tom-' + tom }, t('tom_' + tom));
+    return h('span', { class: 'tom tom-' + tom }, t((forCard ? 'tom_carta_' : 'tom_') + tom));
   }
   function words(card, reversed) {
     const list = reversed && card.palavras_invertida ? card.palavras_invertida : card.palavras;
@@ -256,7 +256,7 @@
 
     const tones = cards.map(item => item.card.tom).filter(Boolean);
     const count = key => tones.filter(x => x === key).length;
-    const dominant = ['favoravel', 'ambiguo', 'desafiador'].sort((a, b) => count(b) - count(a))[0];
+    const dominant = ['favoravel', 'neutro', 'desafiador'].sort((a, b) => count(b) - count(a))[0];
 
     const aiBox = h('section', { class: 'moldura ia', 'aria-labelledby': 'ia-t' }, h('h3', { id: 'ia-t', text: t('ia_titulo') }));
     if (!CONFIG.workerUrl) aiBox.append(h('p', { class: 'mini', text: t('ia_off') }));
@@ -267,7 +267,7 @@
       h('ol', { class: 'linha-cartas', 'data-tipo': type }, slots),
       h('section', { class: 'moldura leitura', 'aria-labelledby': 'lt-t' },
         h('header', { class: 'bloco-topo' }, h('h3', { id: 'lt-t', text: t('leitura_tradicao') }), seal('tradicao'), seal('curadoria')),
-        h('p', { class: 'tom-geral' }, h('span', { class: 'rot', text: t('tom_geral') + ': ' }), tomBadge(dominant), ` (${tones.length})`),
+        h('p', { class: 'tom-geral' }, h('span', { class: 'rot', text: t('tom_geral') + ': ' }), tomBadge(dominant, false), ` (${tones.length})`),
         h('ol', { class: 'leitura-lista' }, reading),
         pairs.length ? h('div', { class: 'vizinhanca' }, h('h4', { text: t('vizinhanca') }), h('p', { class: 'mini', text: t('vizinhanca_nota') }), h('ul', {}, pairList)) : null),
       aiBox,

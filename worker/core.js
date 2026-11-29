@@ -137,12 +137,24 @@ const SAFETY_RULES = {
   ]
 };
 
+export const TOM = {
+  favoravel: { id: 'favoravel', pt: 'favorável', ptCarta: 'favorável', en: 'favourable' },
+  neutro: { id: 'neutro', pt: 'neutro', ptCarta: 'neutra', en: 'neutral' },
+  desafiador: { id: 'desafiador', pt: 'desafiador', ptCarta: 'desafiadora', en: 'challenging' }
+};
+export function tomLabel(tom, lang, { carta = true } = {}) {
+  const entry = TOM[tom];
+  if (!entry) return tom || '';
+  if (lang === 'pt') return carta ? entry.ptCarta : entry.pt;
+  return entry.en;
+}
+
 function cardLine(card, lang) {
   const words = (card.invertida && card.palavras_invertida ? card.palavras_invertida : card.palavras)[lang].join(', ');
   const parts = [`- ${card.posicao}: ${card.nome}${card.invertida ? (lang === 'pt' ? ' — INVERTIDA' : ' — REVERSED') : ''}`,
     `  ${lang === 'pt' ? 'palavras da carta' : 'card words'}: ${words}`,
     `  ${lang === 'pt' ? 'essência' : 'essence'}: ${card.essencia[lang] || card.essencia.pt}`];
-  if (card.tom) parts.push(`  ${lang === 'pt' ? 'tom' : 'tone'}: ${card.tom}`);
+  if (card.tom) parts.push(`  ${lang === 'pt' ? 'tom' : 'tone'}: ${tomLabel(card.tom, lang)}`);
   if (card.pessoa) parts.push(`  pessoa: ${card.pessoa}`);
   if (card.cuidado) parts.push(`  ${lang === 'pt' ? 'cuidado de leitura' : 'reading caution'}: ${card.cuidado}`);
   return parts.join('\n');
@@ -155,12 +167,14 @@ export function buildMessages(payload, model = MODEL_CHAIN[0]) {
     ? [
       'Você é a voz da Sibilla, leitora de cartas da tradição italiana da Vera Sibilla. Fala português do Brasil, com calor, clareza e um leve sabor italiano, sem misticismo exagerado.',
       'Use SOMENTE os sentidos das cartas fornecidos. Leia em linha: cada carta conversa com a vizinha; comente as combinações indicadas.',
+      'O tom de cada carta é favorável, neutra ou desafiadora (não é um sim ou não).',
       'Regras de segurança, inegociáveis:', ...SAFETY_RULES.pt.map(rule => '• ' + rule),
       `Responda APENAS com um objeto JSON com as chaves: titulo, abertura, cartas (lista de exatamente ${count} itens {posicao, carta, interpretacao}), combinacoes (lista de {cartas, leitura}, uma por par indicado), sintese, conselho. Sem markdown.`
     ].join('\n')
     : [
       'You are the voice of the Sibilla, a reader of the Italian Vera Sibilla cartomancy tradition. Write in English with warmth and clarity and a light Italian flavour, without heavy mysticism.',
       'Use ONLY the card meanings provided. Read in a line: each card talks to its neighbour; comment on the listed combinations.',
+      'Each card\'s tone is favourable, neutral or challenging (not a yes or no).',
       'Safety rules, non-negotiable:', ...SAFETY_RULES.en.map(rule => '• ' + rule),
       `Reply ONLY with a JSON object with the keys: titulo, abertura, cartas (a list of exactly ${count} items {posicao, carta, interpretacao}), combinacoes (a list of {cartas, leitura}, one per listed pair), sintese, conselho. No markdown.`
     ].join('\n');

@@ -53,7 +53,7 @@ test('fichas completas das 52 cartas', () => {
     for (const id of required) assert.ok(ids.includes(id), `${card.id} sem ${id}`);
     const areas = card.blocos.find(block => block.id === 'areas').texto.pt;
     for (const key of ['amor', 'trabalho', 'casa']) assert.ok(areas[key]?.length > 10, `${card.id} área ${key}`);
-    assert.ok(['favoravel', 'ambiguo', 'desafiador'].includes(card.tom), card.id);
+    assert.ok(['favoravel', 'neutro', 'desafiador'].includes(card.tom), card.id);
     assert.ok(card.impresso.diritto && card.impresso.rovescio, card.id);
     assert.ok(card.palavras.en.length && card.palavras_invertida.en.length, card.id);
     assert.ok(card.blocos.find(block => block.id === 'essencia').texto.en, `${card.id} sem resumo EN`);
