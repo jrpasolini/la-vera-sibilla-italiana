@@ -91,8 +91,8 @@ test('estações por naipe e leitura moderna rotulada', () => {
   assert.deepEqual(seasons, { cuori: 'primavera', quadri: 'inverno', fiori: 'verão', picche: 'outono' });
 });
 
-test('tiragens 1/3/5', () => {
+test('tiragens 1/2/3/5/7', () => {
   const s = spreads();
-  assert.deepEqual(Object.fromEntries(Object.entries(s).map(([key, value]) => [key, value.posicoes.length])), { uma: 1, tres: 3, cinco: 5 });
+  assert.deepEqual(Object.fromEntries(Object.entries(s).map(([key, value]) => [key, value.posicoes.length])), { uma: 1, duas: 2, tres: 3, cinco: 5, sete: 7 });
   for (const value of Object.values(s)) for (const position of value.posicoes) assert.ok(position.pt && position.en);
 });
