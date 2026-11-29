@@ -64,3 +64,7 @@ Italian cartomancy PWA (Vera Sibilla, Modiano edition): 52 cards + 4 querent car
 - Samanta Madeo (2018), *Vera Sibilla Italiana & Gypsy Oracle Cards*, ISBN 9798605848004, PDF pp. 123–125 (combinação), 127/129 (3/5), 136–137 (significador). As duas obras tratam de 52 cartas. Comparação inicial nas três primeiras fichas; demais pendentes de revisão individual.
 - Settenaria: centro e espelhos, variante própria baseada em https://it.scribd.com/document/905794068/Le-Sibille-Di-Cristina-Metodi-Di-Lettura-2 e https://www.thewitchcraft.it/come-si-leggono-le-sibille. Não corresponde necessariamente ao método de Rito.
 - A inclusão das quatro cartas especiais e duas cartas é curadoria própria. Não distribuir os PDFs. Prioridade às legendas Modiano; avessos são sínteses próprias das legendas.
+
+### Consulta e interpretação por IA
+
+A pergunta é opcional para o sorteio local. Sem texto, o resultado apresenta exclusivamente a leitura tradicional e não oferece nem chama a IA. Com pergunta escrita, o consulente pode solicitar a interpretação contextual pelo botão da Sibilla. O endpoint `/interpretar` exige pergunta não vazia (HTTP 400 antes de inferência); a síntese responde ao tema específico em termos de tendências simbólicas, sem garantias. O sorteio e as fichas continuam locais.
