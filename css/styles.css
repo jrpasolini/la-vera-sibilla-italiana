@@ -226,3 +226,7 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
 @media (prefers-reduced-motion: reduce) {
   .virar img, .miniatura { transition: none; }
 }
+
+[hidden] { display: none !important; }
+.linha-cartas[data-tipo="sete"] { flex-wrap: wrap; }
+.linha-cartas[data-tipo="sete"] .slot { min-width: min(6.5rem, 40vw); }
