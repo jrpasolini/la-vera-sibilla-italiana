@@ -304,9 +304,12 @@
     const ranked = ['favoravel','neutro','desafiador'].sort((a,b)=>count(b)-count(a));
     const dominant = count(ranked[0]) > count(ranked[1]) ? ranked[0] : 'neutro';
 
-    const aiBox = h('section', { class: 'moldura ia', 'aria-labelledby': 'ia-t' }, h('h3', { id: 'ia-t', text: t('ia_titulo') }));
-    if (!CONFIG.workerUrl) aiBox.append(h('p', { class: 'mini', text: t('ia_off') }));
-    else aiBox.append(h('button', { type: 'button', class: 'botao', onclick: event => askAI(state, aiBox, event.currentTarget), text: t('ia_botao') }));
+    // Sem pergunta escrita, não oferecer interpretação por IA nem enviar dados.
+    const aiBox = pergunta.trim() ? h('section', { class: 'moldura ia', 'aria-labelledby': 'ia-t' }, h('h3', { id: 'ia-t', text: t('ia_titulo') })) : null;
+    if (aiBox) {
+      if (!CONFIG.workerUrl) aiBox.append(h('p', { class: 'mini', text: t('ia_off') }));
+      else aiBox.append(h('button', { type: 'button', class: 'botao', onclick: event => askAI(state, aiBox, event.currentTarget), text: t('ia_botao') }));
+    }
 
     out.replaceChildren(...[
       pergunta ? h('p', { class: 'pergunta-eco' }, '«', pergunta, '»') : null,
@@ -336,6 +339,7 @@
 
   // ---------- IA (Worker sibilla-ai) ----------
   async function askAI(state, box, button) {
+    if (typeof state.pergunta !== 'string' || !state.pergunta.trim()) return;
     button.disabled = true;
     const status = h('p', { class: 'mini', role: 'status', text: t('ia_aguarde') });
     box.querySelectorAll('.ia-saida, [role="status"]').forEach(el => el.remove());
