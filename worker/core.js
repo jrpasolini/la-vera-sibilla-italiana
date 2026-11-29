@@ -73,7 +73,6 @@ const json = (data, status, origin) => new Response(JSON.stringify(data), { stat
 
 // --- Entrada -----------------------------------------------------------------
 const CARD_BY_ID = new Map(CARDS.map(card => [card.id, card]));
-const DEFAULT_QUESTION = { pt: 'Leitura geral, sem pergunta específica.', en: 'General reading, no specific question.' };
 const QUERENT_LABEL = { pt: 'Quem consulta', en: 'The querent' };
 
 export function validatePayload(body) {
@@ -86,7 +85,7 @@ export function validatePayload(body) {
   if (typeof pergunta !== 'string') throw new RequestError('A pergunta deve ser texto.');
   pergunta = pergunta.trim();
   if (pergunta.length > 800) throw new RequestError('A pergunta ultrapassa o limite de 800 caracteres.');
-  if (!pergunta) pergunta = DEFAULT_QUESTION[idioma];
+  if (!pergunta) throw new RequestError(idioma === 'en' ? 'A written question is required for AI interpretation.' : 'Uma pergunta escrita é necessária para a interpretação com IA.');
 
   const positions = SPREADS[tipo];
   if (!Array.isArray(body.cartas) || body.cartas.length !== positions.length) {
@@ -170,6 +169,7 @@ export function buildMessages(payload, model = MODEL_CHAIN[0]) {
     ? [
       'Você é a voz da Sibilla, leitora de cartas da tradição italiana da Vera Sibilla. Fala português do Brasil, com calor, clareza e um leve sabor italiano, sem misticismo exagerado.',
       'Use SOMENTE os sentidos das cartas fornecidos. Leia em linha: cada carta conversa com a vizinha; comente as combinações indicadas.',
+      'Responda diretamente à pergunta escrita do consulente, contextualizando cada carta, sua posição, orientação e as combinações. Não entregue apenas um glossário. Na síntese, explicite se a tendência simbólica é favorável, desafiadora ou inconclusiva para o objetivo perguntado, quando pertinente, e justifique pelas cartas; não transforme tendências em garantias de acontecimentos. Se a pergunta for aberta, responda ao tema específico sem forçar sim ou não.',
       'O tom de cada carta é favorável, neutra ou desafiadora (não é um sim ou não). O tom invertido é contextual; não use a essência direita no avesso. Significador reservado é contexto, não evento sorteado.',
       'Regras de segurança, inegociáveis:', ...SAFETY_RULES.pt.map(rule => '• ' + rule),
       `Responda APENAS com um objeto JSON com as chaves: titulo, abertura, cartas (lista de exatamente ${count} itens {posicao, carta, interpretacao}), combinacoes (lista de {cartas, leitura}, uma por par indicado), sintese, conselho. Sem markdown.`
@@ -177,6 +177,7 @@ export function buildMessages(payload, model = MODEL_CHAIN[0]) {
     : [
       'You are the voice of the Sibilla, a reader of the Italian Vera Sibilla cartomancy tradition. Write in English with warmth and clarity and a light Italian flavour, without heavy mysticism.',
       'Use ONLY the card meanings provided. Read in a line: each card talks to its neighbour; comment on the listed combinations.',
+      'Answer the written question directly, relating each card, its position, orientation and combinations to that question. Do not merely list card definitions. In the synthesis, where relevant, say whether the symbolic tendency favours, challenges or is inconclusive about the stated goal, and justify it using the cards; never present a tendency as a guaranteed event. For open questions, answer the specific theme without forcing yes or no.',
       'Each card\'s tone is favourable, neutral or challenging (not a yes or no). Reversed tone is contextual; never use upright essence for reversed cards. Reserved significator is context, not a drawn event.',
       'Safety rules, non-negotiable:', ...SAFETY_RULES.en.map(rule => '• ' + rule),
       `Reply ONLY with a JSON object with the keys: titulo, abertura, cartas (a list of exactly ${count} items {posicao, carta, interpretacao}), combinacoes (a list of {cartas, leitura}, one per listed pair), sintese, conselho. No markdown.`
