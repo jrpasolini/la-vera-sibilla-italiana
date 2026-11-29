@@ -33,9 +33,9 @@ test('payload: texto do cliente não substitui o conteúdo canônico', () => {
   assert.equal(payload.cartas[0].posicao, 'Situação');
 });
 
-test('payload: pergunta opcional, invertidas só no modo clássico, significador validado', () => {
-  const blank = W.validatePayload({ ...goodBody, pergunta: '' });
-  assert.match(blank.pergunta, /Leitura geral/);
+test('payload: pergunta obrigatória para IA, invertidas só no modo clássico, significador validado', () => {
+  for (const pergunta of ['', ' \n\t ', undefined, null]) assert.throws(() => W.validatePayload({ ...goodBody, pergunta }), /pergunta escrita/);
+  assert.equal(W.validatePayload({ ...goodBody, pergunta: '  Como será minha semana?  ' }).pergunta, 'Como será minha semana?');
   const offMode = W.validatePayload({ ...goodBody, cartas: [{ id: 'conversazione', invertida: true }, { id: 'casa' }, { id: 'visita' }] });
   assert.equal(offMode.cartas[0].invertida, false);
   const classic = W.validatePayload({ ...goodBody, invertidas: true, cartas: [{ id: 'conversazione', invertida: true }, { id: 'casa' }, { id: 'visita' }] });
@@ -136,3 +136,14 @@ test('corpo inválido, tipo de conteúdo e rota desconhecida', async () => {
   assert.equal((await W.worker.fetch(request('/x', { body: {}, ip: '192.0.2.3' }), {})).status, 404);
   assert.equal((await W.worker.fetch(request('/interpretar', { body: 'x'.repeat(30_000), ip: '192.0.2.4' }), {})).status, 413);
 });
+
+ test('API sem pergunta rejeita antes de chamar qualquer modelo', async () => {
+  let calls = 0;
+  const env = { AI: { run: async () => { calls++; throw new Error('unexpected inference'); } } };
+  for (const [index, pergunta] of ['', '   ', undefined, null].entries()) {
+    const res = await W.worker.fetch(request('/interpretar', {body: {...goodBody, pergunta}, ip: '198.51.100.'+(30+index)}), env);
+    assert.equal(res.status, 400);
+    assert.match((await res.json()).details, /pergunta escrita/);
+  }
+  assert.equal(calls, 0);
+ });
