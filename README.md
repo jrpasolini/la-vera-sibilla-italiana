@@ -10,7 +10,7 @@ PWA de cartomancia italiana da **Vera Sibilla**: 52 cartas em quatro naipes e 4 
 - **Fichas com origem marcada:** cada bloco traz `origem: tradicao | curadoria` e um selo — **lacre vermelho = Tradição** (legenda impressa, Vera Sibilla clássica, estações, vizinhas), **selo dourado = Curadoria** (cena, essência, áreas, conselho, «como não ler»). Divergências entre o baralho impresso e a Vera Sibilla clássica aparecem com o selo «divergência»; vale o nome impresso.
 - **Invertidas desligadas por padrão**; «modo clássico» liga.
 - **Tom da carta** (Favorável / Neutra / Desafiadora) em vez de sim/não. O tom em si (ex.: o tom geral da tiragem) aparece no masculino: favorável, neutro, desafiador.
-- Estações por naipe (tradição popular). Elementos/signos só em «leitura moderna por naipe», recolhida e com aviso. Sem cristais, ervas, cabala nem loteria (os números do Lotto impressos na carta ficam fora do app).
+- Estações por naipe (tradição popular). Sem associações astrológicas de elementos ou signos por naipe na interface. Sem cristais, ervas, cabala nem loteria (os números do Lotto impressos na carta ficam fora do app).
 - Visual «Ottocento italiano», temas Giorno (claro) e Sera (escuro), contraste AA testado; leitura em voz alta do navegador; PWA offline.
 
 ## Estrutura
