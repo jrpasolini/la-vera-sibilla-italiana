@@ -1,0 +1,17 @@
+{
+ "uma": {
+  "nome": {"pt": "Carta do dia", "en": "Card of the day"},
+  "descricao": {"pt": "Uma carta para o tom do dia ou de uma pergunta simples.", "en": "One card for the tone of the day or a simple question."},
+  "posicoes": [{"pt": "O tom do dia", "en": "The tone of the day"}]
+ },
+ "tres": {
+  "nome": {"pt": "Três cartas", "en": "Three cards"},
+  "descricao": {"pt": "Situação, obstáculo e desenvolvimento, lidos em linha.", "en": "Situation, obstacle and development, read in a line."},
+  "posicoes": [{"pt": "Situação", "en": "Situation"}, {"pt": "Obstáculo", "en": "Obstacle"}, {"pt": "Desenvolvimento", "en": "Development"}]
+ },
+ "cinco": {
+  "nome": {"pt": "Cinco cartas em linha", "en": "Five cards in a line"},
+  "descricao": {"pt": "A tiragem mais próxima do jeito da Sibilla: cada carta conversa com a vizinha.", "en": "The spread closest to the Sibilla way: each card talks to its neighbour."},
+  "posicoes": [{"pt": "Abre", "en": "Opens"}, {"pt": "Precisa", "en": "Needs"}, {"pt": "Centro", "en": "Centre"}, {"pt": "Desenvolve", "en": "Unfolds"}, {"pt": "Desfecho", "en": "Outcome"}]
+ }
+}

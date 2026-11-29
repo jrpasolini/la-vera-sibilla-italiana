@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Vera Sibilla Italiana</title>
+  <meta name="description" content="Cartomancia italiana da Vera Sibilla: 52 cartas e 4 consulentes, tiragens de 1, 3 e 5 cartas, com tradição e curadoria identificadas.">
+  <meta name="theme-color" content="#A8321F">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/cormorant.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/lora-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    try { if (localStorage.getItem('sibilla-tema') === 'sera') document.documentElement.dataset.theme = 'sera'; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="topo-faixa" aria-hidden="true"></div>
+    <div class="topo-inner">
+      <a class="marca" href="#/tiragem" aria-label="La Vera Sibilla Italiana — início">
+        <span class="marca-la">La Vera</span>
+        <span class="marca-nome">Sibilla</span>
+        <span class="marca-it">Italiana</span>
+      </a>
+      <nav class="menu" aria-label="Seções">
+        <a href="#/tiragem" data-rota="tiragem" data-i18n="nav_tiragem">Tiragem</a>
+        <a href="#/galeria" data-rota="galeria" data-i18n="nav_galeria">Galeria</a>
+        <a href="#/sobre" data-rota="sobre" data-i18n="nav_sobre">Sobre</a>
+      </nav>
+      <div class="controles">
+        <button type="button" class="ctrl" id="idioma" aria-label="Switch to English">EN</button>
+        <button type="button" class="ctrl" id="tema" aria-pressed="false"><span aria-hidden="true">☾</span><span class="sr" data-i18n="tema_sera">Tema Sera (escuro)</span></button>
+        <button type="button" class="ctrl" id="ler" aria-pressed="false"><span aria-hidden="true">🔊</span><span class="sr" data-i18n="ler_voz">Ler em voz alta</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section id="v-tiragem" class="vista" aria-labelledby="t-tiragem">
+      <div class="cabecalho">
+        <p class="sobretitulo" lang="it">Consulta delle carte</p>
+        <h1 id="t-tiragem" data-i18n="tiragem_titulo">Faça sua tiragem</h1>
+        <p class="lead" data-i18n="tiragem_lead">Concentre-se numa pergunta — ou deixe em branco para uma leitura geral. A Sibilla lê em linha: cada carta conversa com a vizinha.</p>
+      </div>
+      <form id="form-tiragem" class="moldura form" novalidate>
+        <label class="campo" for="pergunta"><span data-i18n="pergunta">Sua pergunta (opcional)</span>
+          <textarea id="pergunta" maxlength="800" rows="2" data-i18n-ph="pergunta_ph" placeholder="Ex.: O que preciso saber sobre este novo trabalho?"></textarea>
+        </label>
+        <fieldset class="campo">
+          <legend data-i18n="tipo">Tiragem</legend>
+          <div class="opcoes" id="tipos"></div>
+        </fieldset>
+        <div class="linha2">
+          <label class="campo" for="significador"><span data-i18n="significador">Significador (quem é você nesta leitura?)</span>
+            <select id="significador"></select>
+            <small data-i18n="significador_nota">Um papel narrativo, não uma identidade. Pode representar você ou a pessoa sobre quem pergunta.</small>
+          </label>
+          <label class="check" for="classico"><input type="checkbox" id="classico"> <span><strong data-i18n="classico">Modo clássico</strong> — <span data-i18n="classico_nota">com cartas invertidas (desligado por padrão)</span></span></label>
+        </div>
+        <button type="submit" class="botao" id="tirar" data-i18n="tirar">Embaralhar e tirar</button>
+      </form>
+      <div id="resultado" aria-live="polite"></div>
+    </section>
+
+    <section id="v-galeria" class="vista" hidden aria-labelledby="t-galeria">
+      <div class="cabecalho">
+        <p class="sobretitulo" lang="it">Il mazzo</p>
+        <h1 id="t-galeria" data-i18n="galeria_titulo">As 56 cartas</h1>
+        <p class="lead" data-i18n="galeria_lead">52 cartas em quatro naipes e 4 cartas de consulente. Toque numa carta para abrir a ficha.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por naipe" id="filtros"></div>
+      <label class="busca" for="busca"><span class="sr" data-i18n="buscar">Buscar carta</span>
+        <input id="busca" type="search" data-i18n-ph="buscar_ph" placeholder="Buscar pelo nome italiano (com ou sem acento)">
+      </label>
+      <div id="grade" class="grade"></div>
+    </section>
+
+    <section id="v-carta" class="vista" hidden aria-live="polite"></section>
+
+    <section id="v-sobre" class="vista" hidden aria-labelledby="t-sobre">
+      <div class="cabecalho">
+        <p class="sobretitulo" lang="it">Avvertenze</p>
+        <h1 id="t-sobre" data-i18n="sobre_titulo">Sobre este oráculo</h1>
+      </div>
+      <div class="moldura texto" id="sobre-texto"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><span aria-hidden="true">❦</span> <span data-i18n="rodape">Entretenimento e reflexão. As cartas não preveem saúde, morte nem decisões por você.</span></p>
+    <p class="mini" data-i18n="rodape_arte">Código sob licença MIT. A arte das cartas tem direitos próprios.</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

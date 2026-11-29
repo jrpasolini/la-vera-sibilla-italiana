@@ -1,0 +1,23 @@
+# Worker próprio do projeto. NÃO contém segredos.
+# Segredos (definir só no deploy, pelo Ju):
+#   wrangler secret put ELEVENLABS_API_KEY
+#   wrangler secret put NARRATION_SIGNING_KEY   # ≥ 32 caracteres aleatórios
+#   wrangler secret put DEBUG_TOKEN             # opcional
+name = "sibilla-ai"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+# Rota/subdomínio: definir no painel ou aqui, após decisão do Ju (ex.: sibilla-ai.jrpasolini.tech).
+
+[ai]
+binding = "AI"
+
+[vars]
+# Origens extras além das fixas do código (GitHub Pages, jrpasolini.tech, localhost:8000).
+ALLOWED_ORIGINS = ""
+# Voz ElevenLabs: preencher com o voice_id escolhido pelo Ju (vazio = voz padrão do código).
+ELEVENLABS_VOICE_ID = ""
+
+[observability]
+enabled = true
