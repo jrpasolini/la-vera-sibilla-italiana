@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La Vera Sibilla Italiana</title>
-  <meta name="description" content="Cartomancia italiana da Vera Sibilla: 52 cartas e 4 consulentes, tiragens de 1, 3 e 5 cartas, com tradição e curadoria identificadas.">
-  <meta name="theme-color" content="#A8321F">
+  <meta name="description" content="Cartomancia italiana da Vera Sibilla: 52 cartas e 4 consulentes, tiragens de 1, 2, 3, 5 e 7 cartas, com tradição e curadoria identificadas.">
+  <meta name="theme-color" content="#813E2C">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -22,6 +22,7 @@
     <div class="topo-faixa" aria-hidden="true"></div>
     <div class="topo-inner">
       <a class="marca" href="#/tiragem" aria-label="La Vera Sibilla Italiana — início">
+        <span class="marca-medalhao medalhao" aria-hidden="true"><span class="medalhao-numero">S</span></span>
         <span class="marca-la">La Vera</span>
         <span class="marca-nome">Sibilla</span>
         <span class="marca-it">Italiana</span>
@@ -47,6 +48,7 @@
         <p class="lead" data-i18n="tiragem_lead">Concentre-se numa pergunta — ou deixe em branco para uma leitura geral. A Sibilla lê em linha: cada carta conversa com a vizinha.</p>
       </div>
       <form id="form-tiragem" class="moldura form" novalidate>
+        <h2 class="form-titulo" lang="it">La consultazione</h2>
         <label class="campo" for="pergunta"><span data-i18n="pergunta">Sua pergunta (opcional)</span>
           <textarea id="pergunta" maxlength="800" rows="2" data-i18n-ph="pergunta_ph" placeholder="Ex.: O que preciso saber sobre este novo trabalho?"></textarea>
         </label>
@@ -54,12 +56,19 @@
           <legend data-i18n="tipo">Tiragem</legend>
           <div class="opcoes" id="tipos"></div>
         </fieldset>
-        <div class="linha2">
+        <div class="divisoria" aria-hidden="true"></div>
+        <div class="linha2" data-long="false">
           <label class="campo" for="significador"><span data-i18n="significador">Significador (quem é você nesta leitura?)</span>
             <select id="significador"></select>
             <small data-i18n="significador_nota">Um papel narrativo, não uma identidade. Pode representar você ou a pessoa sobre quem pergunta.</small>
           </label>
-          <label class="check" for="classico"><input type="checkbox" id="classico" checked> <span><strong data-i18n="classico">Diritto e Rovescio</strong> — <span data-i18n="classico_nota">Direitas e invertidas; desmarque para Solo Diritto</span></span></label>
+          <fieldset class="campo metodo">
+            <legend data-i18n="metodo">Método de leitura</legend>
+            <div class="metodo-opcoes">
+              <label class="metodo-opcao"><input type="radio" name="orientacao" id="classico" value="both" checked><strong lang="it">Diritto e Rovescio</strong><small data-i18n="metodo_ambas">Direitas e invertidas</small></label>
+              <label class="metodo-opcao"><input type="radio" name="orientacao" value="upright"><strong lang="it">Solo Diritto</strong><small data-i18n="metodo_direitas">Somente direitas</small></label>
+            </div>
+          </fieldset>
         </div>
         <button type="submit" class="botao" id="tirar" data-i18n="tirar">Embaralhar e tirar</button>
       </form>
