@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, statSync } from 'node:fs';
+import { read, exists, root } from './helpers.mjs';
+import { browserBundle, workerBundle } from '../scripts/build-data.mjs';
+
+test('arquivos gerados estão em dia com data/*.json', () => {
+  assert.equal(read('js/cards.js'), browserBundle(), 'rode npm run build:data');
+  assert.equal(read('worker/cards-data.js'), workerBundle(), 'rode npm run build:data');
+});
+
+test('caminhos relativos: funciona em qualquer subpasta (ex.: /la-vera-sibilla-italiana/)', () => {
+  const html = read('index.html');
+  assert.doesNotMatch(html, /(src|href)="\/(?!\/)/);
+  assert.doesNotMatch(read('manifest.json'), /"\/(?!\/)/);
+  assert.doesNotMatch(read('css/styles.css'), /url\('\//);
+});
+
+test('pré-cache do service worker e ícones do manifest existem', () => {
+  const sw = read('sw.js');
+  const list = JSON.parse(sw.match(/const CORE = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
+  for (const path of list.filter(item => item !== './')) assert.ok(exists(path), path);
+  for (const icon of JSON.parse(read('manifest.json')).icons) assert.ok(exists(icon.src), icon.src);
+  assert.match(sw, /url\.origin !== self\.location\.origin/);
+});
+
+test('chaves de i18n PT e EN são as mesmas e cobrem o HTML', async () => {
+  const src = read('js/i18n.js');
+  const sandbox = { localStorage: { getItem: () => null, setItem() {} }, document: { querySelectorAll: () => [], documentElement: {}, dispatchEvent() {} }, CustomEvent: class {} };
+  sandbox.window = sandbox;
+  new Function('window', 'localStorage', 'document', 'CustomEvent', src)(sandbox, sandbox.localStorage, sandbox.document, sandbox.CustomEvent);
+  const { pt, en } = sandbox.I18N.STRINGS;
+  assert.deepEqual(Object.keys(pt).sort(), Object.keys(en).sort());
+  for (const [, key] of read('index.html').matchAll(/data-i18n(?:-ph)?="([^"]+)"/g)) assert.ok(pt[key], key);
+});
+
+test('texto vindo da IA nunca entra por innerHTML', () => {
+  const app = read('js/app.js');
+  const uses = [...app.matchAll(/innerHTML\s*=\s*([^;]+);/g)].map(m => m[1].trim());
+  assert.deepEqual(uses, ["tradicao ? LACRE : ROSETA"]);
+});
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(new URL(dir, root))) {
+    if (['node_modules', '.git', 'images', 'fonts', 'icons', 'dist'].includes(name)) continue;
+    const rel = dir + name;
+    if (statSync(new URL(rel, root)).isDirectory()) walk(rel + '/', out); else out.push(rel);
+  }
+  return out;
+}
+
+test('nenhuma chave de API ou segredo no repositório', () => {
+  const patterns = [/sk_[A-Za-z0-9]{20,}/, /xi-api-key['"]?\s*:\s*['"][A-Za-z0-9]{16,}/, /NARRATION_SIGNING_KEY\s*=\s*["'][^"']+["']/, /ELEVENLABS_API_KEY\s*=\s*["'][^"']+["']/, /AKIA[0-9A-Z]{16}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/];
+  for (const file of walk('')) {
+    if (file.startsWith('tests/')) continue;
+    const text = read(file);
+    for (const pattern of patterns) assert.doesNotMatch(text, pattern, `${file} ${pattern}`);
+  }
+  assert.doesNotMatch(read('wrangler.toml'), /^\s*ELEVENLABS_API_KEY|^\s*NARRATION_SIGNING_KEY/m);
+});
+
+test('licenças: MIT no código, arte com direitos próprios, OFL das fontes', () => {
+  assert.match(read('LICENSE'), /MIT License/);
+  assert.match(read('LICENSE'), /NOT licensed under MIT/);
+  assert.match(read('NOTICE'), /Modiano/);
+  for (const font of ['Cinzel', 'Cormorant-Garamond', 'Pinyon-Script', 'Lora']) assert.ok(exists(`fonts/OFL-${font}.txt`), font);
+  const readme = read('README.md');
+  assert.match(readme, /direitos próprios/);
+  assert.match(readme, /MIT/);
+});
+
+test('Worker: nome sibilla-ai, binding AI e nenhum deploy automático', () => {
+  const toml = read('wrangler.toml');
+  assert.match(toml, /^name = "sibilla-ai"/m);
+  assert.match(toml, /binding = "AI"/);
+  assert.match(toml, /workers_dev = false/);
+  const ci = read('.github/workflows/tests.yml');
+  assert.doesNotMatch(ci, /wrangler|deploy/i);
+});
