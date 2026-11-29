@@ -19,8 +19,9 @@ test('payload: tipo, contagem, duplicatas e cartas fora do monte', () => {
   assert.throws(() => W.validatePayload({ ...goodBody, cartas: [{ id: 'casa' }] }), /exatamente 3/);
   assert.throws(() => W.validatePayload({ ...goodBody, cartas: [{ id: 'casa' }, { id: 'casa' }, { id: 'visita' }] }), /duas vezes/);
   assert.throws(() => W.validatePayload({ ...goodBody, cartas: [{ id: 'casa' }, { id: 'inventada' }, { id: 'visita' }] }), /não pertence/);
-  // As consulentes não entram no sorteio.
-  assert.throws(() => W.validatePayload({ ...goodBody, cartas: [{ id: 'casa' }, { id: 'la-consultante-giovane' }, { id: 'visita' }] }), /não pertence/);
+  const drawn=W.validatePayload({...goodBody,invertidas:true,cartas:[{id:'casa'},{id:'la-consultante-giovane',invertida:true},{id:'visita'}]});
+  assert.equal(drawn.cartas[1].invertida,false);
+  assert.throws(()=>W.validatePayload({...goodBody,significador:'la-consultante-giovane',cartas:[{id:'casa'},{id:'la-consultante-giovane'},{id:'visita'}]}),/reservado/);
   assert.throws(() => W.validatePayload({ ...goodBody, pergunta: 'x'.repeat(801) }), /800/);
   assert.throws(() => W.validatePayload([]), /inválido/);
 });
@@ -41,7 +42,7 @@ test('payload: pergunta opcional, invertidas só no modo clássico, significador
   assert.equal(classic.cartas[0].invertida, true);
   assert.throws(() => W.validatePayload({ ...goodBody, significador: 'casa' }), /significador/);
   const sig = W.validatePayload({ ...goodBody, significador: 'il-consultante-anziano' });
-  assert.deepEqual(sig.pares, [['il-consultante-anziano', 'conversazione'], ['conversazione', 'casa'], ['casa', 'visita']]);
+  assert.deepEqual(sig.pares, [['conversazione', 'casa'], ['casa', 'visita']]);
 });
 
 test('leitura: posições e nomes vêm da tiragem; campos extras são recusados', () => {
