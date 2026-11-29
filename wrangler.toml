@@ -6,16 +6,16 @@
 name = "sibilla-ai"
 main = "cloudflare-worker.js"
 compatibility_date = "2026-11-01"
-workers_dev = false
+workers_dev = true
 preview_urls = false
-# Rota/subdomínio: definir no painel ou aqui, após decisão do Ju (ex.: sibilla-ai.jrpasolini.tech).
+# Disponível em https://sibilla-ai.antonio-pasolini.workers.dev (decisão do Ju).
 
 [ai]
 binding = "AI"
 
 [vars]
 # Origens extras além das fixas do código (GitHub Pages, jrpasolini.tech, localhost:8000).
-ALLOWED_ORIGINS = ""
+ALLOWED_ORIGINS = "https://la-vera-sibilla-italiana.onrender.com"
 # Voz ElevenLabs: preencher com o voice_id escolhido pelo Ju (vazio = voz padrão do código).
 ELEVENLABS_VOICE_ID = ""
 
