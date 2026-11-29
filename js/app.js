@@ -211,7 +211,9 @@
     const chosen = types.querySelector('input:checked')?.value || 'tres';
     types.replaceChildren(...Object.entries(DATA.tiragens).map(([id, spread]) =>
       h('label', { class: 'opcao' }, h('input', { type: 'radio', name: 'tipo', value: id, checked: id === chosen }),
-        h('span', {}, h('strong', { text: spread.nome[L()] }), h('small', { text: spread.descricao[L()] })))));
+        h('strong', { lang: 'it', text: spread.nome.pt.split(' — ')[0] }),
+        h('span', { class: 'medalhao', 'aria-hidden': 'true' }, h('span', { class: 'medalhao-numero', text: ({uma:'I',duas:'II',tres:'III',cinco:'V',sete:'VII'})[id] })),
+        h('small', { text: spread.descricao[L()] }))));
     const select = $('#significador');
     const current = select.value;
     select.replaceChildren(h('option', { value: '', text: t('sem_significador') }), ...QUERENTS.map(card => h('option', { value: card.id, text: card.nome })));
@@ -221,6 +223,7 @@
   function syncSignificator() {
     const enabled = ['cinco','sete'].includes($('#tipos').querySelector('input:checked')?.value);
     const select = $('#significador'); select.disabled = !enabled; select.closest('label').hidden = !enabled;
+    $('.linha2').dataset.long = String(enabled);
     if (!enabled) select.value = '';
   }
 
