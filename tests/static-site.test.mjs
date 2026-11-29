@@ -144,3 +144,12 @@ test('ficha modal não recria resultado nem aciona sorteio: preserva estado, pos
   dialog.close();
   assert.deepEqual(calls.slice(-2),[['scroll',0,480],['focus',{preventScroll:true}]]);
 });
+
+ test('consulta sem pergunta não cria interface de IA nem chama fetch', async () => {
+  const app = read('js/app.js');
+  assert.match(app, /const aiBox = pergunta\.trim\(\) \? h\(/);
+  assert.match(app, /if \(aiBox\)/);
+  const src = app.slice(app.indexOf('  async function askAI('), app.indexOf('  async function narrate('));
+  const askAI = new Function('fetch', src+'return askAI;')(() => { throw new Error('unexpected fetch'); });
+  for (const pergunta of ['', '  ', undefined, null]) await askAI({pergunta}, null, null);
+ });
