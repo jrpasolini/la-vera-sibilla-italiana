@@ -238,9 +238,9 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
   --botao-fundo: #813E2C;
   --botao-hover: #683021;
   --medalhao-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%2072%22%20fill%3D%22none%22%20stroke%3D%22black%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2236%22%20r%3D%2233%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2236%22%20r%3D%2227%22%20stroke-width%3D%22.7%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(0%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(22.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(45%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(67.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(90%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(112.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(135%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(157.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(180%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(202.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(225%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(247.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(270%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(292.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(315%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2215%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(337.5%20100%2036)%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2236%22%20r%3D%2219%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M100%202V8M100%2064V70M66%2036H72M128%2036H134M12%2036H62M138%2036H188M19%2036Q35%2021%2054%2036Q35%2051%2019%2036M181%2036Q165%2021%20146%2036Q165%2051%20181%2036%22%20stroke-width%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2236%22%20r%3D%226%22%20stroke-width%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%22164%22%20cy%3D%2236%22%20r%3D%226%22%20stroke-width%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
-  --canto-esq: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M3%2042V3H42M9%2035V9H35M9%2024Q26%2026%2024%209M12%2012C36%205%2038%2029%2022%2026C8%2023%2022%2010%2029%2016%22%20stroke-width%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M12%2025Q24%2039%2034%2027Q21%2022%2012%2025M24%2012Q39%2024%2027%2034Q22%2021%2024%2012%22%20stroke-width%3D%22.75%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
-  --canto-dir: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%20stroke%3D%22black%22%3E%3Cg%20transform%3D%22translate(44%200)%20rotate(90)%22%3E%3Cpath%20d%3D%22M3%2042V3H42M9%2035V9H35M9%2024Q26%2026%2024%209M12%2012C36%205%2038%2029%2022%2026C8%2023%2022%2010%2029%2016%22%20stroke-width%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M12%2025Q24%2039%2034%2027Q21%2022%2012%2025M24%2012Q39%2024%2027%2034Q22%2021%2024%2012%22%20stroke-width%3D%22.75%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --divisoria-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20440%2030%22%20fill%3D%22none%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M8%2015H185M255%2015H432%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22189%22%20cy%3D%2215%22%20r%3D%221.5%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%22251%22%20cy%3D%2215%22%20r%3D%221.5%22%20fill%3D%22black%22%2F%3E%3Cpath%20d%3D%22M220%202C207%2010%20210%2015%20220%2019C230%2015%20233%2010%20220%202M220%2019Q203%201%20194%2015Q204%2026%20220%2019M220%2019Q237%201%20246%2015Q236%2026%20220%2019M220%2019V28%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --canto-esq: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M3%2039V3H39M7%2033V7H33%22%20stroke-width%3D%22.75%22%2F%3E%3Cpath%20d%3D%22M5%2023C8%2011%2015%206%2028%205M10%2014C23%205%2034%2011%2030%2019C27%2025%2020%2020%2021%2016C22%2012%2027%2013%2026%2016M14%2010C5%2023%2011%2034%2019%2030C25%2027%2020%2020%2016%2021C12%2022%2013%2027%2016%2026%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9%2010C18%209%2023%204%2023%204C24%2012%2017%2015%209%2010M10%209C9%2018%204%2023%204%2023C12%2024%2015%2017%2010%209M29%206Q34%205%2038%209Q31%2010%2029%206M6%2029Q5%2034%209%2038Q10%2031%206%2029%22%20fill%3D%22black%22%20stroke-width%3D%22.4%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%225%22%20r%3D%221.6%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+  --canto-dir: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%20stroke%3D%22black%22%3E%3Cg%20transform%3D%22translate(44%200)%20rotate(90)%22%3E%3Cpath%20d%3D%22M3%2039V3H39M7%2033V7H33%22%20stroke-width%3D%22.75%22%2F%3E%3Cpath%20d%3D%22M5%2023C8%2011%2015%206%2028%205M10%2014C23%205%2034%2011%2030%2019C27%2025%2020%2020%2021%2016C22%2012%2027%2013%2026%2016M14%2010C5%2023%2011%2034%2019%2030C25%2027%2020%2020%2016%2021C12%2022%2013%2027%2016%2026%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9%2010C18%209%2023%204%2023%204C24%2012%2017%2015%209%2010M10%209C9%2018%204%2023%204%2023C12%2024%2015%2017%2010%209M29%206Q34%205%2038%209Q31%2010%2029%206M6%2029Q5%2034%209%2038Q10%2031%206%2029%22%20fill%3D%22black%22%20stroke-width%3D%22.4%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%225%22%20r%3D%221.6%22%20fill%3D%22black%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --divisoria-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20440%2048%22%20fill%3D%22none%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M7%2024H115M325%2024H433M25%2028H104M336%2028H415%22%20stroke-width%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2224%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%22433%22%20cy%3D%2224%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Cpath%20d%3D%22M220%2023C205%2028%20190%207%20175%2010C164%2012%20168%2023%20177%2020C183%2018%20178%2012%20175%2016M210%2025C193%2030%20176%2033%20158%2021C143%2011%20130%209%20115%2020M201%2022C193%2013%20189%2013%20185%2015M192%2026C179%2029%20177%2037%20165%2034M169%2025C156%2014%20151%2014%20142%2016M158%2021Q151%2026%20140%2023%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M183%2014Q179%205%20168%206Q173%2013%20183%2014M175%2027Q164%2038%20155%2033Q166%2027%20175%2027M149%2017Q139%2010%20129%2015Q136%2021%20149%2017%22%20fill%3D%22black%22%20stroke-width%3D%22.4%22%2F%3E%3Cg%20transform%3D%22translate(440%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M220%2023C205%2028%20190%207%20175%2010C164%2012%20168%2023%20177%2020C183%2018%20178%2012%20175%2016M210%2025C193%2030%20176%2033%20158%2021C143%2011%20130%209%20115%2020M201%2022C193%2013%20189%2013%20185%2015M192%2026C179%2029%20177%2037%20165%2034M169%2025C156%2014%20151%2014%20142%2016M158%2021Q151%2026%20140%2023%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M183%2014Q179%205%20168%206Q173%2013%20183%2014M175%2027Q164%2038%20155%2033Q166%2027%20175%2027M149%2017Q139%2010%20129%2015Q136%2021%20149%2017%22%20fill%3D%22black%22%20stroke-width%3D%22.4%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M220%203C213%2010%20212%2015%20220%2023C228%2015%20227%2010%20220%203ZM220%2022C211%205%20203%2011%20206%2017C209%2021%20215%2021%20220%2022ZM220%2022C229%205%20237%2011%20234%2017C231%2021%20225%2021%20220%2022ZM220%2025C212%2029%20214%2036%20220%2045C226%2036%20228%2029%20220%2025Z%22%20stroke-width%3D%221%22%20fill%3D%22black%22%2F%3E%3Cpath%20d%3D%22M215%2024H225%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E");
 }
 [data-theme='sera'] { --ornamento: #BC995C; --selecionado: #483326; --botao-fundo: #A74732; --botao-hover: #923925; }
 .medalhao { display: grid; place-items: center; position: relative; width: 100%; max-width: 12rem; aspect-ratio: 200 / 72; color: var(--ouro-texto); isolation: isolate; }
@@ -320,3 +320,93 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
   #tirar { font-size: .85rem; padding: .75rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .opcao, .metodo-opcao { transition: none; } .opcao:hover, .metodo-opcao:hover { transform: none; } }
+
+/* ---------- Pergamena: refinamento editorial da identidade Fiorentino ---------- */
+:root {
+  --textura-papel: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Cfilter%20id%3D%22paper%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.52%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%20result%3D%22grain%22%2F%3E%3CfeColorMatrix%20in%3D%22grain%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%20.40%200%200%200%200%20.24%200%200%200%200%20.09%20.16%20.16%20.16%200%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20filter%3D%22url(%23paper)%22%2F%3E%3C%2Fsvg%3E");
+  --marca-vermelho: #983B26;
+  --marca-verde: #2F5D46;
+  --titulo-caligrafico: Cormorant, Georgia, 'Times New Roman', serif;
+  --papel-velatura: rgba(148, 99, 40, .075);
+  --papel-luz: rgba(255, 250, 229, .18);
+}
+[data-theme='sera'] {
+  --marca-vermelho: #F2A18A;
+  --marca-verde: #8CC5A4;
+  --papel-velatura: rgba(0, 0, 0, .10);
+  --papel-luz: rgba(217, 181, 115, .035);
+}
+body {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  background-image: var(--textura-papel), radial-gradient(ellipse at 50% 15%, var(--papel-luz), transparent 70%), radial-gradient(ellipse at center, transparent 35%, var(--papel-velatura));
+  background-size: 240px 240px, auto, auto;
+}
+.topo, .moldura, .bloco, .rodape {
+  background-image: var(--textura-papel), radial-gradient(ellipse at center, var(--papel-luz), transparent 60%, var(--papel-velatura));
+  background-size: 240px 240px, auto;
+}
+.topo { border-bottom: 4px double var(--ornamento); }
+.topo-inner { padding: .65rem 1rem .8rem; column-gap: 1.1rem; }
+.marca { gap: .6rem; align-items: center; max-width: 100%; min-width: 0; }
+.marca-letreiro { display: flex; align-items: baseline; justify-content: center; flex-wrap: nowrap; gap: .4rem; position: relative; padding: 0 0 .62rem; min-width: 0; }
+.marca-letreiro::after { content: ''; position: absolute; inset: auto 0 -.15rem; height: .85rem; background: var(--ornamento); mask: var(--divisoria-svg) center / contain no-repeat; pointer-events: none; }
+.marca-la, .marca-it { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: clamp(.85rem, 1.6vw, 1.15rem); letter-spacing: .085em; white-space: nowrap; }
+.marca-it { color: var(--marca-verde); }
+.marca-nome { font-size: clamp(2.6rem, 4.4vw, 3.75rem); color: var(--marca-vermelho); line-height: .95; padding-inline: .04em; -webkit-text-stroke: .22px currentColor; white-space: nowrap; }
+/* Medalhão anterior intocado: apenas redimensionamento no cabeçalho. */
+.marca-medalhao { width: 4.5rem; }
+.marca-medalhao .medalhao-numero { font-size: 1.3rem; }
+.marca:focus-visible { outline-offset: 5px; }
+.menu a { font-size: .95rem; font-weight: 600; letter-spacing: .05em; }
+h1, h2, h3, h4 { font-weight: 650; }
+h2 { font-size: 1.95rem; }
+h3 { font-size: 1.55rem; }
+h4 { font-size: 1.3rem; }
+/* Tipografia viva, não imagem: aproximação do letreiro aprovado. */
+.form-titulo { font-family: var(--titulo-caligrafico); font-size: clamp(2.25rem, 5vw, 3rem); font-weight: 600; font-style: italic; line-height: 1.2; letter-spacing: -.02em; padding: .12em .15em .3em; }
+.form-titulo::first-letter { font-family: 'Pinyon Script', Cormorant, serif; font-size: 1.45em; font-style: normal; font-weight: 400; -webkit-text-stroke: .25px currentColor; }
+.cabecalho h1 { font-size: clamp(2.35rem, 4vw + 1rem, 3.4rem); }
+.cabecalho h1::after, .divisoria, .rodape::before { height: 2.5rem; }
+.moldura::before, .moldura::after { height: 2.8rem; mask-size: 2.8rem 2.8rem, 2.8rem 2.8rem; }
+.sobretitulo, .rot, .campo > span, legend { font-weight: 600; font-size: .94rem; letter-spacing: .065em; }
+.lead { font-size: 1.12rem; }
+.mini, .fonte, .nota-idioma, .campo small, .metodo-opcao small { font-size: .95rem; line-height: 1.5; }
+.opcao strong, .metodo-opcao strong { font-size: 1.45rem; font-weight: 650; line-height: 1.18; }
+.opcao small { font-size: .98rem; line-height: 1.5; }
+.opcao { min-height: 12rem; }
+.opcao strong { min-height: 2.9rem; }
+.mini-it, .slot-it { font-size: 1.35rem; font-weight: 600; }
+.mini-naipe, .posicao, .palavras, .selo-rotulo { font-size: .86rem; font-weight: 600; letter-spacing: .035em; }
+.link, .caps, .chip, .areas dt { font-size: .94rem; font-weight: 600; }
+.tom { font-size: .8rem; }
+/* Mantém fundos claros legíveis no miolo e a textura fora das cartas. */
+.opcao:not(:has(input:checked)), .metodo-opcao:not(:has(input:checked)) { background-image: var(--textura-papel), radial-gradient(ellipse at center, var(--papel-luz), transparent 65%, var(--papel-velatura)); background-size: 240px 240px, auto; }
+@media (max-width: 940px) {
+  .topo-inner { justify-content: center; }
+  .menu { margin-left: 0; }
+  .marca { margin-right: auto; }
+}
+@media (max-width: 760px) {
+  .marca { margin: 0 auto; }
+  .topo-inner { padding: .65rem .75rem; gap: .6rem; }
+  .marca-medalhao { width: 3.5rem; }
+  .marca-medalhao .medalhao-numero { font-size: 1rem; }
+  .controles { margin: 0 auto; }
+}
+@media (max-width: 520px) {
+  .marca { gap: .35rem; }
+  .marca-medalhao { display: grid; width: clamp(2.2rem, 9vw, 2.9rem); }
+  .marca-medalhao .medalhao-numero { font-size: .82rem; }
+  .marca-letreiro { gap: .24rem; padding-bottom: .5rem; }
+  .marca-la, .marca-it { font-size: clamp(.68rem, 2.8vw, .92rem); letter-spacing: .04em; }
+  .marca-nome { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .menu { gap: .1rem; }
+  .menu a { font-size: .86rem; padding-inline: .45rem; }
+  .opcao { min-height: 11.4rem; }
+  .opcao strong, .metodo-opcao strong { font-size: 1.25rem; }
+  .opcao small, .metodo-opcao small { font-size: .9rem; }
+  .moldura::before, .moldura::after { height: 2.1rem; mask-size: 2.1rem 2.1rem, 2.1rem 2.1rem; }
+}
+@media (max-width: 340px) { .marca-medalhao { display: none; } }
+@media (forced-colors: active) { .marca-letreiro::after, .moldura::before, .moldura::after, .divisoria { display: none; } .marca-nome, .form-titulo::first-letter { -webkit-text-stroke: 0; } }
