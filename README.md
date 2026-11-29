@@ -6,7 +6,7 @@ PWA de cartomancia italiana da **Vera Sibilla**: 52 cartas em quatro naipes e 4 
 
 ## O que tem
 
-- **Baralho canônico:** edição Modiano (Trieste). Valem os nomes, a numeração e as legendas impressas (ex.: 29 *Alterigia*, 11 *Lo Amante* = O Enamorado, 12 *La Amante* = A Enamorada). As 4 consulentes (53–56) são só significadores, fora do sorteio.
+- **Baralho canônico:** edição Modiano (Trieste). Valem os nomes, a numeração e as legendas impressas (ex.: 29 *Alterigia*, 11 *Lo Amante*, 12 *La Amante*). Os nomes das cartas aparecem sempre em italiano, como no baralho; o restante do app está em português. As 4 consulentes (53–56) são só significadores, fora do sorteio.
 - **Fichas com origem marcada:** cada bloco traz `origem: tradicao | curadoria` e um selo — **lacre vermelho = Tradição** (legenda impressa, Vera Sibilla clássica, estações, vizinhas), **selo dourado = Curadoria** (cena, essência, áreas, conselho, «como não ler»). Divergências entre o baralho impresso e a Vera Sibilla clássica aparecem com o selo «divergência»; vale o nome impresso.
 - **Invertidas desligadas por padrão**; «modo clássico» liga.
 - **Tom da carta** (favorável / ambíguo / desafiador) em vez de sim/não.

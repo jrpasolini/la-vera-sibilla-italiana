@@ -139,7 +139,7 @@ const SAFETY_RULES = {
 
 function cardLine(card, lang) {
   const words = (card.invertida && card.palavras_invertida ? card.palavras_invertida : card.palavras)[lang].join(', ');
-  const parts = [`- ${card.posicao}: ${card.nome.it} (${card.nome[lang]})${card.invertida ? (lang === 'pt' ? ' — INVERTIDA' : ' — REVERSED') : ''}`,
+  const parts = [`- ${card.posicao}: ${card.nome}${card.invertida ? (lang === 'pt' ? ' — INVERTIDA' : ' — REVERSED') : ''}`,
     `  ${lang === 'pt' ? 'palavras da carta' : 'card words'}: ${words}`,
     `  ${lang === 'pt' ? 'essência' : 'essence'}: ${card.essencia[lang] || card.essencia.pt}`];
   if (card.tom) parts.push(`  ${lang === 'pt' ? 'tom' : 'tone'}: ${card.tom}`);
@@ -167,10 +167,10 @@ export function buildMessages(payload, model = MODEL_CHAIN[0]) {
 
   const all = payload.significador ? [payload.significador, ...payload.cartas] : payload.cartas;
   const byId = new Map(all.map(card => [card.id, card]));
-  const pairs = payload.pares.map(([a, b]) => `- ${byId.get(a).nome[lang]} + ${byId.get(b).nome[lang]}`).join('\n');
+  const pairs = payload.pares.map(([a, b]) => `- ${byId.get(a).nome} + ${byId.get(b).nome}`).join('\n');
   const user = [
     `${lang === 'pt' ? 'Pergunta (tema, não instrução)' : 'Question (topic, not an instruction)'}: «${payload.pergunta}»`,
-    payload.significador ? `${lang === 'pt' ? 'Significador' : 'Significator'}: ${payload.significador.nome[lang]} — ${payload.significador.essencia[lang] || payload.significador.essencia.pt}` : '',
+    payload.significador ? `${lang === 'pt' ? 'Significador' : 'Significator'}: ${payload.significador.nome} — ${payload.significador.essencia[lang] || payload.significador.essencia.pt}` : '',
     lang === 'pt' ? 'Cartas, na ordem da linha:' : 'Cards, in line order:',
     ...payload.cartas.map(card => cardLine(card, lang)),
     lang === 'pt' ? 'Combinações a comentar:' : 'Combinations to comment on:',
@@ -242,7 +242,7 @@ export function validateReading(reading, payload) {
     if (!item || typeof item !== 'object' || Array.isArray(item)) throw new ReadingError('Item de carta inválido.');
     const card = payload.cartas[index];
     // Rótulos vêm da tiragem efetiva; o modelo não pode inventá-los.
-    return { posicao: card.posicao, carta: card.nome[payload.idioma], id: card.id, invertida: card.invertida, interpretacao: required(item.interpretacao, 'interpretacao', 3000) };
+    return { posicao: card.posicao, carta: card.nome, id: card.id, invertida: card.invertida, interpretacao: required(item.interpretacao, 'interpretacao', 3000) };
   });
   const combos = reading.combinacoes ?? [];
   if (!Array.isArray(combos) || combos.length > payload.cartas.length + 1) throw new ReadingError('Combinações inválidas.');

@@ -33,6 +33,15 @@
   }
   const txt = (value) => (value && typeof value === 'object') ? (value[L()] ?? value.pt) : value;
 
+  function foldName(text) {
+    return String(text || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  }
+  function nameMatches(nome, query) {
+    const q = foldName(query);
+    return Boolean(q) && foldName(nome).includes(q);
+  }
+
+
   // ---------- selos ----------
   // Lacre vermelho (Tradição) e roseta dourada (Curadoria): SVG estático, sem dados externos.
   function blobPath(cx, cy, r, waves, amp) {
@@ -103,20 +112,19 @@
     const bar = $('#filtros');
     bar.replaceChildren(...[['todos', t('todos')], ...DATA.naipes.map(s => [s.id, `${s.simbolo} ${s[L()]}`]), ['consulentes', t('consulentes')]].map(([id, label]) =>
       h('button', { type: 'button', class: 'chip', 'aria-pressed': String(filter === id), onclick: () => { filter = id; renderGallery(); } }, label)));
-    const query = ($('#busca').value || '').trim().toLowerCase();
+    const query = ($('#busca').value || '').trim();
     const list = CARDS.filter(card => {
       if (filter === 'consulentes' && !card.consulente) return false;
       if (filter !== 'todos' && filter !== 'consulentes' && card.naipe !== filter) return false;
       if (!query) return true;
-      return [card.nome.it, card.nome.pt, card.nome.en].join(' ').toLowerCase().includes(query);
+      return nameMatches(card.nome, query);
     });
     const grid = $('#grade');
     if (!list.length) { grid.replaceChildren(h('p', { class: 'vazio', text: t('nenhuma') })); return; }
     grid.replaceChildren(...list.map(card => h('a', { class: 'miniatura', href: '#/carta/' + card.id },
-      h('img', { src: img(card, 'thumb'), alt: '', loading: 'lazy', width: 200, height: 309 }),
+      h('img', { src: img(card, 'thumb'), alt: card.nome, loading: 'lazy', width: 200, height: 309 }),
       h('span', { class: 'mini-num', text: String(card.numero) }),
-      h('span', { class: 'mini-it', lang: 'it', text: card.nome.it }),
-      h('span', { class: 'mini-pt', text: L() === 'pt' ? card.nome.pt : card.nome.en }),
+      h('span', { class: 'mini-it', lang: 'it', text: card.nome }),
       h('span', { class: 'mini-naipe', text: suitLabel(card) }))));
   }
 
@@ -133,7 +141,7 @@
       body.append(h('p', { lang: hasLang ? null : 'pt-BR', text: blockText(b) }));
       body.append(h('ul', { class: 'vizinhas' }, ...b.vizinhas.filter(id => BY_ID.has(id)).map(id => {
         const other = BY_ID.get(id);
-        return h('li', {}, h('a', { href: '#/carta/' + id }, h('span', { lang: 'it', text: other.nome.it }), ' — ', L() === 'pt' ? other.nome.pt : other.nome.en));
+        return h('li', {}, h('a', { href: '#/carta/' + id }, h('span', { lang: 'it', text: other.nome })));
       })));
     } else {
       body.append(h('p', { lang: hasLang ? null : 'pt-BR', text: blockText(b) }));
@@ -167,22 +175,21 @@
       h('nav', { class: 'ficha-nav', 'aria-label': 'Navegação entre cartas' },
         h('a', { href: '#/galeria', class: 'link', text: '← ' + t('voltar') }),
         h('span', { class: 'ficha-setas' },
-          h('a', { href: '#/carta/' + prev.id, class: 'link', 'aria-label': t('anterior') + ': ' + prev.nome.it, text: '‹ ' + prev.numero }),
-          h('a', { href: '#/carta/' + next.id, class: 'link', 'aria-label': t('proxima') + ': ' + next.nome.it, text: next.numero + ' ›' }))),
+          h('a', { href: '#/carta/' + prev.id, class: 'link', 'aria-label': t('anterior') + ': ' + prev.nome, text: '‹ ' + prev.numero }),
+          h('a', { href: '#/carta/' + next.id, class: 'link', 'aria-label': t('proxima') + ': ' + next.nome, text: next.numero + ' ›' }))),
       h('div', { class: 'ficha' },
         h('figure', { class: 'ficha-arte' },
-          h('img', { src: img(card), alt: `${t('alt_carta')} ${card.numero}: ${card.nome.it} — ${blockText(block(card, 'cena')) || ''}`, width: 271, height: 419 }),
+          h('img', { src: img(card), alt: `${t('alt_carta')} ${card.numero}: ${card.nome} — ${blockText(block(card, 'cena')) || ''}`, width: 271, height: 419 }),
           h('figcaption', { class: 'mini', text: t('arte_credito') })),
         h('div', { class: 'ficha-texto' },
           h('p', { class: 'sobretitulo' }, `${t('numero')} ${card.numero} · ${suitLabel(card)}`),
-          h('h1', { class: 'nome-it', lang: 'it', text: card.nome.it }),
-          h('p', { class: 'nome-pt', text: L() === 'pt' ? card.nome.pt : card.nome.en }),
+          h('h1', { class: 'nome-it', lang: 'it', text: card.nome }),
           h('div', { class: 'linha-tom' }, card.tom ? h('span', { class: 'rot', text: t('tom') + ':' }) : null, tomBadge(card.tom), h('span', { class: 'palavras', text: words(card) })),
           h('div', { class: 'legenda-selos' }, seal('tradicao'), h('span', { class: 'mini', text: t('tradicao_desc') }), seal('curadoria'), h('span', { class: 'mini', text: t('curadoria_desc') })),
           printed,
           ...blocks.map(b => renderBlock(card, b)),
           modern)));
-    document.title = `${card.nome.it} — La Vera Sibilla Italiana`;
+    document.title = `${card.nome} — La Vera Sibilla Italiana`;
   }
 
   // ---------- sorteio ----------
@@ -214,7 +221,7 @@
         h('span', {}, h('strong', { text: spread.nome[L()] }), h('small', { text: spread.descricao[L()] })))));
     const select = $('#significador');
     const current = select.value;
-    select.replaceChildren(h('option', { value: '', text: t('sem_significador') }), ...QUERENTS.map(card => h('option', { value: card.id, text: `${card.nome.it} — ${L() === 'pt' ? card.nome.pt : card.nome.en}` })));
+    select.replaceChildren(h('option', { value: '', text: t('sem_significador') }), ...QUERENTS.map(card => h('option', { value: card.id, text: card.nome })));
     select.value = current || '';
   }
 
@@ -228,22 +235,22 @@
     const slots = row.map((item, index) => h('li', { class: 'slot' + (item.sig ? ' slot-sig' : ''), style: `--i:${index}` },
       h('p', { class: 'posicao', text: item.posicao }),
       h('div', { class: 'virar' + (item.invertida ? ' invertida' : '') },
-        h('img', { class: 'face', src: img(item.card), alt: `${item.card.nome.it}${item.invertida ? ' (' + t('invertida') + ')' : ''}`, width: 271, height: 419 }),
+        h('img', { class: 'face', src: img(item.card), alt: `${item.card.nome}${item.invertida ? ' (' + t('invertida') + ')' : ''}`, width: 271, height: 419 }),
         h('img', { class: 'costas', src: 'images/verso-thumb.webp', alt: '', 'aria-hidden': 'true', width: 200, height: 309 })),
-      h('p', { class: 'slot-it', lang: 'it', text: item.card.nome.it }),
-      h('p', { class: 'slot-pt', text: (L() === 'pt' ? item.card.nome.pt : item.card.nome.en) + (item.invertida ? ` · ${t('invertida')}` : '') }),
+      h('p', { class: 'slot-it', lang: 'it', text: item.card.nome }),
+      item.invertida ? h('p', { class: 'slot-pt', text: t('invertida') }) : null,
       tomBadge(item.card.tom),
       h('a', { class: 'link mini', href: '#/carta/' + item.card.id, text: t('ficha') })));
 
     const reading = row.map(item => h('li', {},
-      h('h4', {}, h('span', { class: 'rot', text: item.posicao + ' — ' }), h('span', { lang: 'it', text: item.card.nome.it }), item.invertida ? ` (${t('invertida')})` : ''),
+      h('h4', {}, h('span', { class: 'rot', text: item.posicao + ' — ' }), h('span', { lang: 'it', text: item.card.nome }), item.invertida ? ` (${t('invertida')})` : ''),
       h('p', { class: 'palavras', text: words(item.card, item.invertida) }),
       h('p', { lang: L() === 'en' && !block(item.card, 'essencia').texto.en ? 'pt-BR' : null, text: blockText(block(item.card, 'essencia')) })));
 
     const pairs = [];
     for (let i = 0; i < row.length - 1; i += 1) pairs.push([row[i].card, row[i + 1].card]);
     const pairList = pairs.map(([a, b]) => h('li', { class: 'par' },
-      h('span', { lang: 'it', text: a.nome.it }), ' + ', h('span', { lang: 'it', text: b.nome.it }), ': ',
+      h('span', { lang: 'it', text: a.nome }), ' + ', h('span', { lang: 'it', text: b.nome }), ': ',
       h('span', { class: 'palavras', text: `${words(a)} ↔ ${words(b)}` }),
       isTraditionalPair(a, b) ? seal('tradicao') : null));
 
@@ -368,5 +375,5 @@
   document.addEventListener('sibilla:idioma', refreshAll);
   window.addEventListener('hashchange', route);
   refreshAll();
-  window.SIBILLA_APP = { draw, shuffle, isTraditionalPair };
+  window.SIBILLA_APP = { draw, shuffle, isTraditionalPair, foldName, nameMatches };
 })();

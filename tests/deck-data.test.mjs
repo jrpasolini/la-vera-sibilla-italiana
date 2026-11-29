@@ -14,12 +14,13 @@ test('56 cartas: 52 em quatro naipes de 13 e 4 consulentes', () => {
 
 test('numeração e nomes canônicos do baralho fornecido', () => {
   const byNumber = Object.fromEntries(cards.map(card => [card.numero, card]));
-  assert.equal(byNumber[29].nome.it, 'Alterigia');
-  assert.equal(byNumber[11].nome.it, 'Lo Amante');
-  assert.equal(byNumber[11].nome.pt, 'O Enamorado');
-  assert.equal(byNumber[12].nome.pt, 'A Enamorada');
-  assert.equal(byNumber[1].nome.it, 'Conversazione');
-  assert.equal(byNumber[52].nome.it, 'Sacerdote');
+  assert.equal(byNumber[29].nome, 'Alterigia');
+  assert.equal(byNumber[11].nome, 'Lo Amante');
+  assert.equal(byNumber[12].nome, 'La Amante');
+  assert.equal(byNumber[1].nome, 'Conversazione');
+  assert.equal(byNumber[52].nome, 'Sacerdote');
+  assert.equal(byNumber[53].nome, 'La Consultante Anziana');
+  assert.equal(byNumber[55].nome, 'La Consultante Giovane');
   assert.equal(byNumber[14].naipe, 'quadri');
   assert.equal(byNumber[27].naipe, 'fiori');
   // Índices do canto como impressos (31 traz 7♣ e 33 traz 5♣).
@@ -55,7 +56,6 @@ test('fichas completas das 52 cartas', () => {
     assert.ok(['favoravel', 'ambiguo', 'desafiador'].includes(card.tom), card.id);
     assert.ok(card.impresso.diritto && card.impresso.rovescio, card.id);
     assert.ok(card.palavras.en.length && card.palavras_invertida.en.length, card.id);
-    assert.ok(card.nome.en, card.id);
     assert.ok(card.blocos.find(block => block.id === 'essencia').texto.en, `${card.id} sem resumo EN`);
   }
 });

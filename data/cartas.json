@@ -94,11 +94,7 @@
    },
    "consulente": false,
    "imagem": "01-conversazione",
-   "nome": {
-    "it": "Conversazione",
-    "pt": "Conversa",
-    "en": "Party"
-   },
+   "nome": "Conversazione",
    "impresso": {
     "diritto": "CONVERSAZIONE - INVITATI - NOTIZIE GRADITE",
     "rovescio": "ESITAZIONI - INSODDISFAZIONE - ESITO POCO FAVOREVOLE",
@@ -226,11 +222,7 @@
    },
    "consulente": false,
    "imagem": "02-casa",
-   "nome": {
-    "it": "Casa",
-    "pt": "Casa",
-    "en": "House"
-   },
+   "nome": "Casa",
    "impresso": {
     "diritto": "CASA - AMORE - LEGAME",
     "rovescio": "DESIDERIO - INVIDIA",
@@ -356,11 +348,7 @@
    },
    "consulente": false,
    "imagem": "03-visita",
-   "nome": {
-    "it": "Visita",
-    "pt": "Visita",
-    "en": "Visit"
-   },
+   "nome": "Visita",
    "impresso": {
     "diritto": "VISITA - RIUSCITA - SOLLIEVO",
     "rovescio": "CONCLUSIONE",
@@ -493,11 +481,7 @@
    },
    "consulente": false,
    "imagem": "04-amore",
-   "nome": {
-    "it": "Amore",
-    "pt": "Amor",
-    "en": "Love"
-   },
+   "nome": "Amore",
    "impresso": {
     "diritto": "AMORE - INQUIETUDINE",
     "rovescio": "PRESAGIO - NOVITÀ",
@@ -621,11 +605,7 @@
    },
    "consulente": false,
    "imagem": "05-allegria",
-   "nome": {
-    "it": "Allegria",
-    "pt": "Alegria",
-    "en": "Good news"
-   },
+   "nome": "Allegria",
    "impresso": {
     "diritto": "ALLEGRIA - BUONA NUOVA",
     "rovescio": "PARENTELA - SORPRESA",
@@ -749,11 +729,7 @@
    },
    "consulente": false,
    "imagem": "06-denaro",
-   "nome": {
-    "it": "Denaro",
-    "pt": "Dinheiro",
-    "en": "Money"
-   },
+   "nome": "Denaro",
    "impresso": {
     "diritto": "DENARO - IL PASSATO",
     "rovescio": "FUTURO - RINNOVAMENTO",
@@ -877,11 +853,7 @@
    },
    "consulente": false,
    "imagem": "07-intellettuale",
-   "nome": {
-    "it": "Intellettuale",
-    "pt": "O Intelectual",
-    "en": "Intellectuality"
-   },
+   "nome": "Intellettuale",
    "impresso": {
     "diritto": "INTELLETTUALE - PENSIERO",
     "rovescio": "INTENZIONE - VOLONTÀ",
@@ -1013,11 +985,7 @@
    },
    "consulente": false,
    "imagem": "08-speranza",
-   "nome": {
-    "it": "Speranza",
-    "pt": "Esperança",
-    "en": "Hope"
-   },
+   "nome": "Speranza",
    "impresso": {
     "diritto": "SPERANZA - GIOVANE DONNA",
     "rovescio": "FELICITÀ - RIPARAZIONE",
@@ -1149,11 +1117,7 @@
    },
    "consulente": false,
    "imagem": "09-fedelta",
-   "nome": {
-    "it": "Fedeltà",
-    "pt": "Fidelidade",
-    "en": "Fidelity"
-   },
+   "nome": "Fedeltà",
    "impresso": {
     "diritto": "FEDELTA' - RIUSCITA",
     "rovescio": "SINCERITÀ - AUDACIA",
@@ -1284,11 +1248,7 @@
    },
    "consulente": false,
    "imagem": "10-fermezza",
-   "nome": {
-    "it": "Fermezza",
-    "pt": "Firmeza",
-    "en": "Constancy"
-   },
+   "nome": "Fermezza",
    "impresso": {
     "diritto": "FERMEZZA - PATRIA",
     "rovescio": "AMICI PERDUTI - IRRITAZIONE",
@@ -1412,11 +1372,7 @@
    },
    "consulente": false,
    "imagem": "11-lo-amante",
-   "nome": {
-    "it": "Lo Amante",
-    "pt": "O Enamorado",
-    "en": "The Lover (he)"
-   },
+   "nome": "Lo Amante",
    "impresso": {
     "diritto": "(LO) AMANTE - INNAMORATO",
     "rovescio": "ATTRAZIONE - PASSIONE",
@@ -1547,11 +1503,7 @@
    },
    "consulente": false,
    "imagem": "12-la-amante",
-   "nome": {
-    "it": "La Amante",
-    "pt": "A Enamorada",
-    "en": "The Lover (she)"
-   },
+   "nome": "La Amante",
    "impresso": {
     "diritto": "(LA) AMANTE - INNAMORATA",
     "rovescio": "DONNA DISTINTA - SCANDALO",
@@ -1683,11 +1635,7 @@
    },
    "consulente": false,
    "imagem": "13-signore",
-   "nome": {
-    "it": "Signore",
-    "pt": "O Senhor",
-    "en": "Lord"
-   },
+   "nome": "Signore",
    "impresso": {
     "diritto": "SIGNORE - SPOSO",
     "rovescio": "VIZIO - INGIUSTIZIA",
@@ -1819,11 +1767,7 @@
    },
    "consulente": false,
    "imagem": "14-novita",
-   "nome": {
-    "it": "Novità",
-    "pt": "Novidade",
-    "en": "Loss"
-   },
+   "nome": "Novità",
    "impresso": {
     "diritto": "NOVITA' - PERDITA AL GIOCO",
     "rovescio": "SPERPERO - NOTIZIA SORPRENDENTE",
@@ -1935,11 +1879,7 @@
    },
    "consulente": false,
    "imagem": "15-lettera",
-   "nome": {
-    "it": "Lettera",
-    "pt": "Carta",
-    "en": "Letter"
-   },
+   "nome": "Lettera",
    "impresso": {
     "diritto": "LETTERA - VIAGGIO - COMMERCIO",
     "rovescio": "CITAZIONE - SORPRESA",
@@ -2065,11 +2005,7 @@
    },
    "consulente": false,
    "imagem": "16-regali",
-   "nome": {
-    "it": "Regali",
-    "pt": "Presentes",
-    "en": "Gifts"
-   },
+   "nome": "Regali",
    "impresso": {
     "diritto": "REGALI - PROPOSTA DI AFFARI",
     "rovescio": "AFFARE RISCHIOSO - PRONOSTICO FAVOREVOLE",
@@ -2202,11 +2138,7 @@
    },
    "consulente": false,
    "imagem": "17-falsita",
-   "nome": {
-    "it": "Falsità",
-    "pt": "Falsidade",
-    "en": "Falsehood"
-   },
+   "nome": "Falsità",
    "impresso": {
     "diritto": "FALSITA' - CONVEGNO - MATURAZIONE DI EVENTO",
     "rovescio": "OSTACOLO TEMPORANEO - PROSPERITÀ FUTURA",
@@ -2338,11 +2270,7 @@
    },
    "consulente": false,
    "imagem": "18-mestizia",
-   "nome": {
-    "it": "Mestizia",
-    "pt": "Melancolia",
-    "en": "Melancholy"
-   },
+   "nome": "Mestizia",
    "impresso": {
     "diritto": "MESTIZIA - AMORAZZO",
     "rovescio": "LITE - DISORDINE - PERDITA",
@@ -2468,11 +2396,7 @@
    },
    "consulente": false,
    "imagem": "19-pensieri",
-   "nome": {
-    "it": "Pensieri",
-    "pt": "Pensamentos",
-    "en": "Thoughts"
-   },
+   "nome": "Pensieri",
    "impresso": {
     "diritto": "PENSIERI - ISPIRAZIONE",
     "rovescio": "DIFFIDENZA - ANSIETÀ",
@@ -2596,11 +2520,7 @@
    },
    "consulente": false,
    "imagem": "20-bambino",
-   "nome": {
-    "it": "Bambino",
-    "pt": "Criança",
-    "en": "Child"
-   },
+   "nome": "Bambino",
    "impresso": {
     "diritto": "BAMBINO - INGENUITA' - EREDITA'",
     "rovescio": "ESITAZIONE - TORMENTO",
@@ -2733,11 +2653,7 @@
    },
    "consulente": false,
    "imagem": "21-straniera",
-   "nome": {
-    "it": "Straniera",
-    "pt": "A Estrangeira",
-    "en": "Foreign woman"
-   },
+   "nome": "Straniera",
    "impresso": {
     "diritto": "STRANIERA - CIVETTERIA - SERVILITA'",
     "rovescio": "CONTRASTI - AVARIZIA",
@@ -2859,11 +2775,7 @@
    },
    "consulente": false,
    "imagem": "22-sportivita",
-   "nome": {
-    "it": "Sportività",
-    "pt": "Espírito Esportivo",
-    "en": "Sportsmanship"
-   },
+   "nome": "Sportività",
    "impresso": {
     "diritto": "SPORTIVITA' - AUDACIA - REALIZZAZIONE",
     "rovescio": "RITARDI - SPERANZE DELUSE",
@@ -2985,11 +2897,7 @@
    },
    "consulente": false,
    "imagem": "23-ladro",
-   "nome": {
-    "it": "Ladro",
-    "pt": "Ladrão",
-    "en": "Thief"
-   },
+   "nome": "Ladro",
    "impresso": {
     "diritto": "LADRO - DISONESTO - AZZARDO",
     "rovescio": "MALIGNITA' - OCCASIONI PERDUTE",
@@ -3120,11 +3028,7 @@
    },
    "consulente": false,
    "imagem": "24-messaggio",
-   "nome": {
-    "it": "Messaggio",
-    "pt": "Mensagem",
-    "en": "Message"
-   },
+   "nome": "Messaggio",
    "impresso": {
     "diritto": "MESSAGGIO - GIOVANE MALINTENZIONATO",
     "rovescio": "DISSOLUTEZZA - CATTIVE NOTIZIE",
@@ -3256,11 +3160,7 @@
    },
    "consulente": false,
    "imagem": "25-donna-ricca",
-   "nome": {
-    "it": "Donna Ricca",
-    "pt": "A Mulher Rica",
-    "en": "Some money"
-   },
+   "nome": "Donna Ricca",
    "impresso": {
     "diritto": "DONNA RICCA - PETTEGOLA - RISTRETTEZZE",
     "rovescio": "GELOSIA - CONSEGUENZE",
@@ -3394,11 +3294,7 @@
    },
    "consulente": false,
    "imagem": "26-arricchito",
-   "nome": {
-    "it": "Arricchito",
-    "pt": "O Enriquecido",
-    "en": "Treasure"
-   },
+   "nome": "Arricchito",
    "impresso": {
     "diritto": "ARRICCHITO - TRADITO - SPECULATORE",
     "rovescio": "MODERAZIONE E SAGGEZZA DI VITA",
@@ -3530,11 +3426,7 @@
    },
    "consulente": false,
    "imagem": "27-sponsali",
-   "nome": {
-    "it": "Sponsali",
-    "pt": "Bodas",
-    "en": "Wedding"
-   },
+   "nome": "Sponsali",
    "impresso": {
     "diritto": "SPONSALI - FAMIGLIA",
     "rovescio": "DECLINO - SCORAGGIAMENTO",
@@ -3657,11 +3549,7 @@
    },
    "consulente": false,
    "imagem": "28-viaggio",
-   "nome": {
-    "it": "Viaggio",
-    "pt": "Viagem",
-    "en": "Journey"
-   },
+   "nome": "Viaggio",
    "impresso": {
     "diritto": "VIAGGIO - COMBINAZIONE",
     "rovescio": "FATTO INATTESO",
@@ -3792,11 +3680,7 @@
    },
    "consulente": false,
    "imagem": "29-alterigia",
-   "nome": {
-    "it": "Alterigia",
-    "pt": "Altivez",
-    "en": "Pride"
-   },
+   "nome": "Alterigia",
    "impresso": {
     "diritto": "ALTERIGIA - IMPRESA",
     "rovescio": "PROSPETTIVE - CONSOLAZIONE",
@@ -3929,11 +3813,7 @@
    },
    "consulente": false,
    "imagem": "30-amici",
-   "nome": {
-    "it": "Amici",
-    "pt": "Amigos",
-    "en": "Friends"
-   },
+   "nome": "Amici",
    "impresso": {
     "diritto": "AMICI - SOCIETA' - FAMIGLIA",
     "rovescio": "AVANZAMENTO - RIUSCITA",
@@ -4059,11 +3939,7 @@
    },
    "consulente": false,
    "imagem": "31-fortuna",
-   "nome": {
-    "it": "Fortuna",
-    "pt": "Fortuna",
-    "en": "Good luck"
-   },
+   "nome": "Fortuna",
    "impresso": {
     "diritto": "FORTUNA - ABBONDANZA",
     "rovescio": "ESITAZIONE",
@@ -4194,11 +4070,7 @@
    },
    "consulente": false,
    "imagem": "32-sorpresa",
-   "nome": {
-    "it": "Sorpresa",
-    "pt": "Surpresa",
-    "en": "Profit"
-   },
+   "nome": "Sorpresa",
    "impresso": {
     "diritto": "SORPRESA - GUADAGNO",
     "rovescio": "ASPETTATIVA - CAUTELA",
@@ -4321,11 +4193,7 @@
    },
    "consulente": false,
    "imagem": "33-gioia",
-   "nome": {
-    "it": "Gioia",
-    "pt": "Alegria Grande",
-    "en": "Joy"
-   },
+   "nome": "Gioia",
    "impresso": {
     "diritto": "GIOIA - AMBIZIONE",
     "rovescio": "IRRITAZIONE",
@@ -4456,11 +4324,7 @@
    },
    "consulente": false,
    "imagem": "34-ricreazione",
-   "nome": {
-    "it": "Ricreazione",
-    "pt": "Recreação",
-    "en": "Relax"
-   },
+   "nome": "Ricreazione",
    "impresso": {
     "diritto": "RICREAZIONE - TRANQUILLITA'",
     "rovescio": "DISPUTA INTERIORE - SCRUPOLO - DISSAPORE",
@@ -4574,11 +4438,7 @@
    },
    "consulente": false,
    "imagem": "35-allegrezza",
-   "nome": {
-    "it": "Allegrezza",
-    "pt": "Contentamento",
-    "en": "Gladness"
-   },
+   "nome": "Allegrezza",
    "impresso": {
     "diritto": "ALLEGREZZA - GUADAGNO AL GIOCO",
     "rovescio": "CONTRARIETA' - AVVERSITA'",
@@ -4702,11 +4562,7 @@
    },
    "consulente": false,
    "imagem": "36-volubilita",
-   "nome": {
-    "it": "Volubilità",
-    "pt": "Volubilidade",
-    "en": "Unstableness"
-   },
+   "nome": "Volubilità",
    "impresso": {
     "diritto": "VOLUBILITA' - SLEALTA'",
     "rovescio": "AZZARDO - OSTACOLO",
@@ -4830,11 +4686,7 @@
    },
    "consulente": false,
    "imagem": "37-servo",
-   "nome": {
-    "it": "Servo",
-    "pt": "O Criado",
-    "en": "Servants"
-   },
+   "nome": "Servo",
    "impresso": {
     "diritto": "SERVO - MESSAGGIO - RACCONTO",
     "rovescio": "AVVERTIMENTO - INSEGNAMENTO",
@@ -4968,11 +4820,7 @@
    },
    "consulente": false,
    "imagem": "38-vergine",
-   "nome": {
-    "it": "Vergine",
-    "pt": "A Donzela",
-    "en": "Maid"
-   },
+   "nome": "Vergine",
    "impresso": {
     "diritto": "VERGINE - FANCIULLA - SPOSA",
     "rovescio": "DICHIARAZIONE - BENEFATTRICE",
@@ -5105,11 +4953,7 @@
    },
    "consulente": false,
    "imagem": "39-dottore",
-   "nome": {
-    "it": "Dottore",
-    "pt": "O Doutor",
-    "en": "Physician"
-   },
+   "nome": "Dottore",
    "impresso": {
     "diritto": "DOTTORE - PROTETTORE",
     "rovescio": "CONDISCENDENZA - INDULGENZA",
@@ -5248,11 +5092,7 @@
    },
    "consulente": false,
    "imagem": "40-dispiaceri",
-   "nome": {
-    "it": "Dispiaceri",
-    "pt": "Desgostos",
-    "en": "Displeasure"
-   },
+   "nome": "Dispiaceri",
    "impresso": {
     "diritto": "DISPIACERI - CONTRASTI",
     "rovescio": "SOCCORSO INSPERATO - FECONDAZIONE",
@@ -5376,11 +5216,7 @@
    },
    "consulente": false,
    "imagem": "41-vedova",
-   "nome": {
-    "it": "Vedova",
-    "pt": "A Viúva",
-    "en": "Widow"
-   },
+   "nome": "Vedova",
    "impresso": {
     "diritto": "VEDOVA - VECCHIA - VIAGGIO BREVE",
     "rovescio": "FALSITA' - FRATTURA",
@@ -5521,11 +5357,7 @@
    },
    "consulente": false,
    "imagem": "42-vedovo",
-   "nome": {
-    "it": "Vedovo",
-    "pt": "O Viúvo",
-    "en": "Widower"
-   },
+   "nome": "Vedovo",
    "impresso": {
     "diritto": "VEDOVO - ALLONTANAMENTO",
     "rovescio": "STATO MORBOSO - ECCESSI",
@@ -5663,11 +5495,7 @@
    },
    "consulente": false,
    "imagem": "43-malattia",
-   "nome": {
-    "it": "Malattia",
-    "pt": "Doença",
-    "en": "Illness (symbolic)"
-   },
+   "nome": "Malattia",
    "impresso": {
     "diritto": "MALATTIA - SOLITUDINE - TRISTEZZA",
     "rovescio": "AVARIZIA - TESTAMENTO",
@@ -5799,11 +5627,7 @@
    },
    "consulente": false,
    "imagem": "44-morte",
-   "nome": {
-    "it": "Morte",
-    "pt": "A Morte",
-    "en": "Death (end of a cycle)"
-   },
+   "nome": "Morte",
    "impresso": {
     "diritto": "MORTE - DISSIPAZIONE - DISONORE",
     "rovescio": "DOLORE - SCONFORTO",
@@ -5936,11 +5760,7 @@
    },
    "consulente": false,
    "imagem": "45-tristezza",
-   "nome": {
-    "it": "Tristezza",
-    "pt": "Tristeza",
-    "en": "Sigh"
-   },
+   "nome": "Tristezza",
    "impresso": {
     "diritto": "TRISTEZZA - ANSIETA' - DISPIACERI",
     "rovescio": "CHIACCHIERE - CONTRARIETÀ - DISCORDIA",
@@ -6068,11 +5888,7 @@
    },
    "consulente": false,
    "imagem": "46-disgrazia",
-   "nome": {
-    "it": "Disgrazia",
-    "pt": "Desgraça",
-    "en": "Calamity"
-   },
+   "nome": "Disgrazia",
    "impresso": {
     "diritto": "DISGRAZIA - INCENDIO - SFORTUNA",
     "rovescio": "MALDICENZE - AVVERTIMENTO",
@@ -6205,11 +6021,7 @@
    },
    "consulente": false,
    "imagem": "47-crisi",
-   "nome": {
-    "it": "Crisi",
-    "pt": "Crise",
-    "en": "Jealousy"
-   },
+   "nome": "Crisi",
    "impresso": {
     "diritto": "CRISI - TORMENTO - GELOSIA",
     "rovescio": "ABBATTIMENTO - CONTRARIETÀ",
@@ -6335,11 +6147,7 @@
    },
    "consulente": false,
    "imagem": "48-prigione",
-   "nome": {
-    "it": "Prigione",
-    "pt": "Prisão",
-    "en": "Prison"
-   },
+   "nome": "Prigione",
    "impresso": {
     "diritto": "PRIGIONE - SOLITUDINE - ODIO",
     "rovescio": "IMPEDIMENTO - PERICOLO",
@@ -6472,11 +6280,7 @@
    },
    "consulente": false,
    "imagem": "49-persona-in-uniforme",
-   "nome": {
-    "it": "Persona in Uniforme",
-    "pt": "A Pessoa de Farda",
-    "en": "The Person in Uniform"
-   },
+   "nome": "Persona in Uniforme",
    "impresso": {
     "diritto": "PERSONA IN UNIFORME - FORZA - SOPRUSO",
     "rovescio": "INIZIATIVA - VANTAGGIO",
@@ -6610,11 +6414,7 @@
    },
    "consulente": false,
    "imagem": "50-nemico",
-   "nome": {
-    "it": "Nemico",
-    "pt": "O Inimigo",
-    "en": "Enemy"
-   },
+   "nome": "Nemico",
    "impresso": {
     "diritto": "NEMICO - SPIA - RIVALE",
     "rovescio": "FATTO IMPROVVISO - VIGILARE",
@@ -6755,11 +6555,7 @@
    },
    "consulente": false,
    "imagem": "51-la-rivale",
-   "nome": {
-    "it": "La Rivale",
-    "pt": "A Rival",
-    "en": "Rival"
-   },
+   "nome": "La Rivale",
    "impresso": {
     "diritto": "LA RIVALE - AMICA FALSA - INTRIGO",
     "rovescio": "INSIDIA - IPOCRISIA",
@@ -6893,11 +6689,7 @@
    },
    "consulente": false,
    "imagem": "52-sacerdote",
-   "nome": {
-    "it": "Sacerdote",
-    "pt": "O Sacerdote",
-    "en": "Clergyman"
-   },
+   "nome": "Sacerdote",
    "impresso": {
     "diritto": "SACERDOTE - MAGISTRATO",
     "rovescio": "DIFFIDENZA - SFIDUCIA",
@@ -7027,11 +6819,7 @@
    "genero": "f",
    "fase": "madura",
    "imagem": "53-la-consultante-anziana",
-   "nome": {
-    "it": "La Consultante Anziana",
-    "pt": "A Consulente Madura",
-    "en": "The Mature Querent (she)"
-   },
+   "nome": "La Consultante Anziana",
    "impresso": {
     "diritto": "SPOSATA - ELEGANTE - SOCIEVOLE",
     "rovescio": null,
@@ -7100,11 +6888,7 @@
    "genero": "m",
    "fase": "jovem",
    "imagem": "54-il-consultante-giovane",
-   "nome": {
-    "it": "Il Consultante Giovane",
-    "pt": "O Consulente Jovem",
-    "en": "The Young Querent (he)"
-   },
+   "nome": "Il Consultante Giovane",
    "impresso": {
     "diritto": "GIOVANE - AUDACE - SPORTIVO",
     "rovescio": null,
@@ -7173,11 +6957,7 @@
    "genero": "f",
    "fase": "jovem",
    "imagem": "55-la-consultante-giovane",
-   "nome": {
-    "it": "La Consultante Giovane",
-    "pt": "A Consulente Jovem",
-    "en": "The Young Querent (she)"
-   },
+   "nome": "La Consultante Giovane",
    "impresso": {
     "diritto": "ROMANTICA - AMOROSA - CIVETTUOLA",
     "rovescio": null,
@@ -7246,11 +7026,7 @@
    "genero": "m",
    "fase": "madura",
    "imagem": "56-il-consultante-anziano",
-   "nome": {
-    "it": "Il Consultante Anziano",
-    "pt": "O Consulente Maduro",
-    "en": "The Mature Querent (he)"
-   },
+   "nome": "Il Consultante Anziano",
    "impresso": {
     "diritto": "INTRAPRENDENTE - AMMOGLIATO",
     "rovescio": null,

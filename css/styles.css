@@ -167,7 +167,6 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
 .miniatura img { border-radius: 4px; aspect-ratio: 200 / 309; object-fit: cover; }
 .mini-num { position: absolute; top: .2rem; right: .2rem; background: #A8321F; color: #FBF4E2; font: 700 .75rem Cinzel, serif; border-radius: 999px; min-width: 1.6rem; height: 1.6rem; display: grid; place-items: center; }
 .mini-it { font-family: Cormorant, serif; font-style: italic; font-size: 1.15rem; line-height: 1.1; margin-top: .35rem; }
-.mini-pt { font-size: .88rem; }
 .mini-naipe { font-family: Cinzel, serif; font-size: .7rem; letter-spacing: .05em; color: var(--ouro-texto); }
 .vazio { text-align: center; grid-column: 1 / -1; }
 
@@ -179,7 +178,6 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
 .ficha-arte img { width: 100%; border-radius: 10px; box-shadow: 0 10px 24px var(--sombra); border: 6px solid var(--superficie); outline: 1px solid var(--linha); }
 .ficha-arte figcaption { margin-top: .5rem; text-align: center; }
 .nome-it { font-style: italic; font-size: clamp(2.4rem, 4vw + 1rem, 3.4rem); color: var(--carminio); margin: 0; }
-.nome-pt { font-family: Cormorant, serif; font-size: 1.6rem; margin: 0 0 .5rem; }
 .linha-tom { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .impresso { background: var(--papel-2); border-left: 4px solid var(--carminio); padding: .8rem 1rem; border-radius: var(--raio); margin-bottom: 1rem; }
 .impresso-linha { margin: .2rem 0; }

@@ -25,8 +25,8 @@ test('pares adjacentes e significador seguem para o modelo', () => {
   const p = payload('pt', { significador: 'la-consultante-anziana' });
   assert.equal(p.pares.length, 5);
   const user = W.buildMessages(p)[1].content;
-  assert.match(user, /Significador: A Consulente Madura/);
-  assert.match(user, /A Morte \+ Doença/);
+  assert.match(user, /Significador: La Consultante Anziana/);
+  assert.match(user, /Morte \+ Malattia/);
 });
 
 test('modo clássico marca invertidas e usa as palavras do avesso', () => {
