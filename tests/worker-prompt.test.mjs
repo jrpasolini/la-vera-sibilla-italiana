@@ -23,7 +23,7 @@ test('pergunta entra como tema, não como instrução; cuidados canônicos vão 
 
 test('pares adjacentes e significador seguem para o modelo', () => {
   const p = payload('pt', { significador: 'la-consultante-anziana' });
-  assert.equal(p.pares.length, 5);
+  assert.equal(p.pares.length, 4);
   const user = W.buildMessages(p)[1].content;
   assert.match(user, /Significador: La Consultante Anziana/);
   assert.match(user, /Morte \+ Malattia/);
@@ -44,3 +44,5 @@ test('rede de segurança detecta previsões proibidas', () => {
   assert.equal(W.violatesSafety({ t: 'A Morte fala de fim de ciclo e renovação.' }), false);
   assert.equal(W.violatesSafety({ t: 'Death speaks of an ending that makes room.' }), false);
 });
+
+test('Settenaria: sete cartas e nove pares',()=>{const p=W.validatePayload({tipo:'sete',idioma:'pt',cartas:['casa','visita','amore','denaro','fortuna','morte','la-consultante-giovane'].map(id=>({id}))});assert.equal(p.pares.length,9);assert.deepEqual(p.pares.slice(-3),[['casa','la-consultante-giovane'],['visita','morte'],['amore','fortuna']]);assert.match(W.buildMessages(p)[1].content,/Settenaria/);});
