@@ -77,3 +77,12 @@ test('Worker: nome sibilla-ai, binding AI e nenhum deploy automático', () => {
   const ci = read('.github/workflows/tests.yml');
   assert.doesNotMatch(ci, /wrangler|deploy/i);
 });
+
+
+test('fichas sem seção astrológica e imagens sem margem branca externa', () => {
+  const app = read('js/app.js');
+  const css = read('css/styles.css');
+  assert.doesNotMatch(app, /class: 'moderna'|t\('moderna(?:_aviso)?'\)/);
+  assert.match(css, /\.ficha-arte img, \.miniatura img, \.virar \.face\s*\{[^}]*clip-path: inset\(/);
+  assert.doesNotMatch(css, /\.ficha-arte img\s*\{[^}]*border:\s*[1-9]/);
+});
