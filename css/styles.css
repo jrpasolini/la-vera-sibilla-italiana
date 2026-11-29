@@ -170,12 +170,21 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
 .mini-naipe { font-family: Cinzel, serif; font-size: .7rem; letter-spacing: .05em; color: var(--ouro-texto); }
 .vazio { text-align: center; grid-column: 1 / -1; }
 
+/* Máscara proporcional da margem externa branca da digitalização.
+ * Mantém a arte e a borda impressa; não adiciona moldura nem cor de fundo. */
+.ficha-arte img, .miniatura img, .virar .face {
+  background: transparent;
+  border: 0;
+  filter: none;
+  clip-path: inset(.65% .9% round 7% / 4.5%);
+}
+
 /* ---------- ficha ---------- */
 .ficha-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .ficha-setas { display: flex; gap: 1rem; }
 .ficha { display: grid; grid-template-columns: minmax(14rem, 22rem) 1fr; gap: 2rem; align-items: start; }
 .ficha-arte { margin: 0; position: sticky; top: 6rem; }
-.ficha-arte img { width: 100%; filter: drop-shadow(0 6px 10px var(--sombra)); }
+.ficha-arte img { width: 100%; }
 .ficha-arte figcaption { margin-top: .5rem; text-align: center; }
 .nome-it { font-style: italic; font-size: clamp(2.4rem, 4vw + 1rem, 3.4rem); color: var(--carminio); margin: 0; }
 .linha-tom { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
@@ -194,11 +203,6 @@ textarea, select, input[type='search'] { width: 100%; font: inherit; color: var(
 .areas dt { font-family: Cinzel, serif; font-size: .8rem; letter-spacing: .05em; color: var(--verde); padding-top: .15rem; }
 .areas dd { margin: 0; }
 .vizinhas { padding-left: 1.1rem; margin: .3rem 0; }
-.moderna { border: 1px dashed var(--linha); border-radius: var(--raio); padding: .7rem 1rem; }
-.moderna summary { cursor: pointer; font-family: Cinzel, serif; font-size: .85rem; letter-spacing: .05em; }
-.moderna dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
-.moderna dt { font-weight: 600; }
-.moderna dd { margin: 0; }
 .aviso { color: var(--carminio); font-size: .92rem; }
 
 /* ---------- sobre ---------- */
