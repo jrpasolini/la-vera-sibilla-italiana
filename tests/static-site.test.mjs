@@ -99,3 +99,14 @@ test('Codice Fiorentino: medalhões, seleção nativa e métodos de orientação
   assert.match(css, /\.metodo-opcao:has\(input:checked\)/);
   assert.match(css, /--divisoria-svg:/);
 });
+
+
+test('Pergamena: textura local, marca acessível e título caligráfico vivo', () => {
+  const html=read('index.html'), css=read('css/styles.css');
+  assert.match(html, /class="marca-letreiro"/);
+  assert.match(html, /<h2 class="form-titulo" lang="it">La consultazione<\/h2>/);
+  assert.match(css, /--textura-papel: url\("data:image\/svg\+xml,/);
+  assert.match(css, /\.form-titulo::first-letter[^}]*Pinyon Script/);
+  assert.match(css, /\.marca-nome[^}]*-webkit-text-stroke/);
+  assert.match(css, /\.marca-medalhao[^}]*width:/);
+});
