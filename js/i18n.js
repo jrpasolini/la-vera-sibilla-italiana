@@ -36,7 +36,7 @@
       tom_geral: 'Tom geral da tiragem', ia_titulo: 'Leitura da Sibilla com IA', ia_botao: 'Pedir a leitura da Sibilla', ia_aguarde: 'A Sibilla está lendo… (pode levar até um minuto)',
       ia_off: 'A leitura com IA ainda não está ligada nesta versão (o Worker «sibilla-ai» aguarda deploy). A leitura da tradição acima é completa.',
       ia_erro: 'Não foi possível obter a leitura agora. Tente de novo em instantes.', ia_nota: 'Texto gerado por IA a partir das fichas. Não prevê saúde, morte nem decisões.',
-      combinacoes: 'Combinações', sintese: 'Síntese', conselho: 'Conselho', narrar: 'Ouvir a leitura', narrando: 'Preparando a voz…',
+      combinacoes: 'Combinações', sintese: 'Síntese', conselho: 'Conselho', narrar: 'Ouvir interpretação', narrando: 'Preparando a voz…', narrado: 'Áudio gerado', salvar_audio: 'Salvar áudio', audio_player: 'Reprodutor da interpretação', audio_local: 'Ouça novamente ou salve o mesmo áudio, sem gerar outra narração.', narracao_indisponivel: 'Áudio indisponível', narracao_erro: 'Não foi possível gerar o áudio nesta consulta. Nenhuma nova tentativa será feita automaticamente.',
       quem_consulta: 'Quem consulta', em_pt: 'Texto disponível em português.',
       arte_credito: 'Arte: baralho Modiano (Trieste), com direitos próprios.', embaralhando: 'Embaralhando…', alt_carta: 'Carta', verso: 'Verso da carta'
     },
@@ -73,7 +73,7 @@
       tom_geral: 'Overall tone', ia_titulo: 'The Sibilla\'s AI reading', ia_botao: 'Ask the Sibilla', ia_aguarde: 'The Sibilla is reading… (may take up to a minute)',
       ia_off: 'The AI reading is not enabled in this version yet (the «sibilla-ai» Worker awaits deployment). The tradition reading above is complete.',
       ia_erro: 'The reading could not be obtained right now. Please try again shortly.', ia_nota: 'AI-generated from the card notes. It does not predict health, death or decisions.',
-      combinacoes: 'Combinations', sintese: 'Synthesis', conselho: 'Advice', narrar: 'Listen to the reading', narrando: 'Preparing the voice…',
+      combinacoes: 'Combinations', sintese: 'Synthesis', conselho: 'Advice', narrar: 'Listen to interpretation', narrando: 'Preparing the voice…', narrado: 'Audio generated', salvar_audio: 'Save audio', audio_player: 'Interpretation audio player', audio_local: 'Replay or save the same audio without generating another narration.', narracao_indisponivel: 'Audio unavailable', narracao_erro: 'Audio could not be generated for this reading. No automatic retry will be made.',
       quem_consulta: 'The querent', em_pt: 'Text available in Portuguese.',
       arte_credito: 'Art: Modiano deck (Trieste), with its own rights.', embaralhando: 'Shuffling…', alt_carta: 'Card', verso: 'Card back'
     }
