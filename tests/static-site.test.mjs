@@ -195,3 +195,8 @@ test('interpretação: uma resposta bem-sucedida é reutilizada e cliques concor
   assert.equal(calls,1);resolveFetch({ok:true,json:async()=>({ok:true,interpretacao:{titulo:'Teste'}})});await first;await F.askAI(state,null,{});
   assert.equal(calls,1);assert.equal(F.readingState(state).status,'ready');
 });
+
+ test('ação inicial da Sibilla centralizada sem alterar botões de áudio', () => {
+  const css = read('css/styles.css');
+  assert.match(css, /\.ia > button\.botao\s*\{[^}]*display: block;[^}]*margin-inline: auto;/);
+ });
