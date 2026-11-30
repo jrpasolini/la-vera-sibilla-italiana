@@ -68,3 +68,7 @@ Italian cartomancy PWA (Vera Sibilla, Modiano edition): 52 cards + 4 querent car
 ### Consulta e interpretação por IA
 
 A pergunta é opcional para o sorteio local. Sem texto, o resultado apresenta exclusivamente a leitura tradicional e não oferece nem chama a IA. Com pergunta escrita, o consulente pode solicitar a interpretação contextual pelo botão da Sibilla. O endpoint `/interpretar` exige pergunta não vazia (HTTP 400 antes de inferência); a síntese responde ao tema específico em termos de tendências simbólicas, sem garantias. O sorteio e as fichas continuam locais.
+
+### Áudio da interpretação
+
+A interpretação bem-sucedida é mantida em memória na consulta; cliques concorrentes não geram outra interpretação. A narração ElevenLabs é solicitada uma única vez por interpretação (sem repetição automática em caso de falha). O MP3 recebido fica em memória via Blob URL: reprodução, pausa, repetição e download reutilizam esse mesmo arquivo, inclusive após alternar o idioma ou consultar fichas. Uma nova tiragem libera a URL e interrompe o áudio anterior. Nenhuma pergunta ou gravação é persistida pelo aplicativo. A proteção de cliques é local à sessão do navegador; o Worker mantém seus limites de frequência.
