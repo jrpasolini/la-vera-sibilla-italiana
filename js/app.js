@@ -306,10 +306,7 @@
 
     // Sem pergunta escrita, não oferecer interpretação por IA nem enviar dados.
     const aiBox = pergunta.trim() ? h('section', { class: 'moldura ia', 'aria-labelledby': 'ia-t' }, h('h3', { id: 'ia-t', text: t('ia_titulo') })) : null;
-    if (aiBox) {
-      if (!CONFIG.workerUrl) aiBox.append(h('p', { class: 'mini', text: t('ia_off') }));
-      else aiBox.append(h('button', { type: 'button', class: 'botao', onclick: event => askAI(state, aiBox, event.currentTarget), text: t('ia_botao') }));
-    }
+    if (aiBox) paintAI(state, aiBox);
 
     out.replaceChildren(...[
       pergunta ? h('p', { class: 'pergunta-eco' }, '«', pergunta, '»') : null,
@@ -331,6 +328,7 @@
     const classic = $('#classico').checked;
     const significador = ['cinco','sete'].includes(type) ? BY_ID.get($('#significador').value) || null : null;
     const pergunta = $('#pergunta').value.trim().slice(0, 800);
+    releaseReading(lastDraw);
     lastDraw = { type, classic, significador, pergunta, cards: draw(type, classic, significador) };
     renderDraw(lastDraw);
     $('#galeria-retorno').hidden = false;
@@ -338,51 +336,122 @@
   }
 
   // ---------- IA (Worker sibilla-ai) ----------
+  // Uma interpretação e uma síntese por consulta. Estado apenas em memória, nunca no storage.
+  function readingState(state) {
+    return state.ai ||= { status: 'idle', audioStatus: 'idle', data: null, language: null, audioUrl: null, player: null };
+  }
+  function releaseReading(state) {
+    const ai = state?.ai;
+    if (!ai) return;
+    ai.controller?.abort();
+    ai.audioController?.abort();
+    ai.player?.pause();
+    if (ai.audioUrl) URL.revokeObjectURL(ai.audioUrl);
+    ai.audioUrl = null;
+    ai.player = null;
+  }
+  function paintCurrentAI(state) {
+    if (state !== lastDraw) return;
+    const box = $('#resultado .ia');
+    if (box) paintAI(state, box);
+  }
+  function paintAI(state, box) {
+    const ai = readingState(state);
+    box.replaceChildren(h('h3', { id: 'ia-t', text: t('ia_titulo') }));
+    if (!CONFIG.workerUrl) { box.append(h('p', { class: 'mini', text: t('ia_off') })); return; }
+    if (ai.status === 'idle' || ai.status === 'pending' || ai.status === 'error') {
+      box.append(h('button', { type: 'button', class: 'botao', disabled: ai.status === 'pending',
+        onclick: event => askAI(state, box, event.currentTarget), text: t('ia_botao') }));
+      if (ai.status !== 'idle') box.append(h('p', { class: 'mini', role: 'status', text: t(ai.status === 'pending' ? 'ia_aguarde' : 'ia_erro') }));
+      return;
+    }
+    const data = ai.data;
+    const r = data.interpretacao;
+    const outEl = h('div', { class: 'ia-saida', lang: ai.language === 'en' ? 'en' : 'pt-BR' },
+      h('h4', { text: r.titulo }), h('p', { text: r.abertura }),
+      h('ol', {}, r.cartas.map(item => h('li', {}, h('strong', { text: `${item.posicao} — ${item.carta}: ` }), item.interpretacao))),
+      r.combinacoes.length ? h('div', {}, h('h4', { text: t('combinacoes') }), h('ul', {}, r.combinacoes.map(item => h('li', {}, h('strong', { text: item.cartas + ': ' }), item.leitura)))) : null,
+      h('h4', { text: t('sintese') }), h('p', { text: r.sintese }),
+      h('h4', { text: t('conselho') }), h('p', { text: r.conselho }),
+      h('p', { class: 'mini', text: t('ia_nota') }));
+    if (data.narrationToken) {
+      const actions = h('div', { class: 'audio-acoes' },
+        h('button', { type: 'button', class: 'botao secundario', disabled: ai.audioStatus !== 'idle',
+          onclick: event => narrate(state, event.currentTarget),
+          text: t(({ idle: 'narrar', pending: 'narrando', ready: 'narrado', error: 'narracao_indisponivel' })[ai.audioStatus]) }));
+      if (ai.audioUrl) actions.append(h('a', { class: 'botao secundario audio-salvar', href: ai.audioUrl, download: 'sibilla-interpretacao.mp3', text: t('salvar_audio') }));
+      outEl.append(actions);
+      if (ai.player) {
+        ai.player.setAttribute('aria-label', t('audio_player'));
+        outEl.append(ai.player, h('p', { class: 'mini audio-nota', text: t('audio_local') }));
+      } else if (ai.audioStatus === 'error') {
+        outEl.append(h('p', { class: 'mini', role: 'status', text: t('narracao_erro') }));
+      }
+    }
+    box.append(outEl);
+  }
   async function askAI(state, box, button) {
     if (typeof state.pergunta !== 'string' || !state.pergunta.trim()) return;
+    const ai = readingState(state);
+    if (ai.status === 'pending' || ai.status === 'ready') return;
+    ai.status = 'pending';
+    ai.language = L();
     button.disabled = true;
-    const status = h('p', { class: 'mini', role: 'status', text: t('ia_aguarde') });
-    box.querySelectorAll('.ia-saida, [role="status"]').forEach(el => el.remove());
-    box.append(status);
+    paintCurrentAI(state);
     const controller = new AbortController();
+    ai.controller = controller;
     const timer = setTimeout(() => controller.abort(), CONFIG.aiTimeoutMs || 105000);
     try {
       const response = await fetch(CONFIG.workerUrl.replace(/\/$/, '') + '/interpretar', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
-        body: JSON.stringify({ tipo: state.type, idioma: L(), pergunta: state.pergunta, invertidas: state.classic,
+        body: JSON.stringify({ tipo: state.type, idioma: ai.language, pergunta: state.pergunta, invertidas: state.classic,
           significador: state.significador ? state.significador.id : null, cartas: state.cards.map(item => ({ id: item.card.id, invertida: item.invertida })) })
       });
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error('falha');
-      const r = data.interpretacao;
-      const outEl = h('div', { class: 'ia-saida' },
-        h('h4', { text: r.titulo }), h('p', { text: r.abertura }),
-        h('ol', {}, r.cartas.map(item => h('li', {}, h('strong', { text: `${item.posicao} — ${item.carta}: ` }), item.interpretacao))),
-        r.combinacoes.length ? h('div', {}, h('h4', { text: t('combinacoes') }), h('ul', {}, r.combinacoes.map(item => h('li', {}, h('strong', { text: item.cartas + ': ' }), item.leitura)))) : null,
-        h('h4', { text: t('sintese') }), h('p', { text: r.sintese }),
-        h('h4', { text: t('conselho') }), h('p', { text: r.conselho }),
-        h('p', { class: 'mini', text: t('ia_nota') }));
-      if (data.narrationToken) outEl.append(h('button', { type: 'button', class: 'botao secundario', onclick: event => narrate(data.narrationToken, event.currentTarget), text: t('narrar') }));
-      status.remove();
-      box.append(outEl);
+      if (state !== lastDraw) return;
+      ai.data = data;
+      ai.status = 'ready';
     } catch (error) {
-      status.textContent = t('ia_erro');
+      ai.status = 'error';
     } finally {
       clearTimeout(timer);
-      button.disabled = false;
+      ai.controller = null;
+      paintCurrentAI(state);
     }
   }
-  async function narrate(token, button) {
+  async function narrate(state, button) {
+    const ai = readingState(state);
+    if (state !== lastDraw || ai.status !== 'ready' || !ai.data?.narrationToken || ai.audioStatus !== 'idle') return;
+    // Bloqueio síncrono antes da primeira operação assíncrona: uma tentativa por interpretação.
+    ai.audioStatus = 'pending';
     button.disabled = true;
-    const label = button.textContent;
-    button.textContent = t('narrando');
+    paintCurrentAI(state);
+    const controller = new AbortController();
+    ai.audioController = controller;
+    const timer = setTimeout(() => controller.abort(), 65000);
     try {
-      const response = await fetch(CONFIG.workerUrl.replace(/\/$/, '') + '/narrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ narrationToken: token }) });
+      const response = await fetch(CONFIG.workerUrl.replace(/\/$/, '') + '/narrar', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
+        body: JSON.stringify({ narrationToken: ai.data.narrationToken })
+      });
       if (!response.ok) throw new Error('voz');
-      const audio = new Audio(URL.createObjectURL(await response.blob()));
-      audio.play();
-    } catch (error) { button.after(h('p', { class: 'mini', text: t('ia_erro') })); }
-    finally { button.textContent = label; button.disabled = false; }
+      const blob = await response.blob();
+      if (!blob.size) throw new Error('audio vazio');
+      if (state !== lastDraw) return;
+      ai.audioUrl = URL.createObjectURL(blob);
+      ai.player = h('audio', { class: 'audio-player', controls: true, preload: 'auto', src: ai.audioUrl });
+      ai.audioStatus = 'ready';
+      paintCurrentAI(state);
+      // Se o navegador bloquear autoplay, os controles e o download continuam disponíveis.
+      try { await ai.player.play(); } catch (error) { /* reprodução manual do mesmo MP3 */ }
+    } catch (error) {
+      ai.audioStatus = 'error';
+    } finally {
+      clearTimeout(timer);
+      ai.audioController = null;
+      if (ai.audioStatus === 'error') paintCurrentAI(state);
+    }
   }
 
   // ---------- sobre ----------
