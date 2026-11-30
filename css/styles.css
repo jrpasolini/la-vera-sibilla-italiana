@@ -445,3 +445,12 @@ html:has(.ficha-modal[open]) { overflow: hidden; }
   .ficha-modal-corpo { padding: .8rem .3rem .4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .carta-detalhes { transition: none; } .carta-detalhes:hover { transform: none; } }
+
+/* Narração: uma síntese por consulta, reprodução e download locais. */
+.audio-acoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin: 1.4rem 0 .9rem; }
+.audio-acoes .botao { font-size: .9rem; text-align: center; }
+.audio-acoes .botao:disabled { cursor: default; }
+.audio-salvar { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.audio-player { display: block; width: min(100%, 34rem); margin: .9rem auto .5rem; }
+.audio-nota { text-align: center; }
+@media (max-width: 520px) { .audio-acoes .botao { font-size: .8rem; padding: .65rem .9rem; } }
