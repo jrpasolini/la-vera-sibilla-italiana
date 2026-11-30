@@ -454,3 +454,7 @@ html:has(.ficha-modal[open]) { overflow: hidden; }
 .audio-player { display: block; width: min(100%, 34rem); margin: .9rem auto .5rem; }
 .audio-nota { text-align: center; }
 @media (max-width: 520px) { .audio-acoes .botao { font-size: .8rem; padding: .65rem .9rem; } }
+
+/* Alinha a ação inicial de IA ao eixo do título e da divisória. */
+.ia > button.botao { display: block; margin-inline: auto; max-width: 100%; }
+.ia > [role='status'] { text-align: center; }
