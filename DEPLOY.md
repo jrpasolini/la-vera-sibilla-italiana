@@ -7,7 +7,7 @@
    - `npx wrangler secret put ELEVENLABS_API_KEY`
    - `npx wrangler secret put NARRATION_SIGNING_KEY` — ≥ 32 caracteres aleatórios (ex.: `openssl rand -base64 48`)
    - opcional: `npx wrangler secret put DEBUG_TOKEN`
-4. Vars: `ELEVENLABS_VOICE_ID` (voz escolhida), `ALLOWED_ORIGINS` (origens extras, separadas por vírgula).
+4. Vars: `ELEVENLABS_VOICE_ID` (voz escolhida, gerenciada no dashboard), `ALLOWED_ORIGINS` (origens extras, separadas por vírgula). O `wrangler.toml` usa `keep_vars = true` e não define uma Voice ID vazia, preservando a configuração remota em novos deploys. Não publicar a ID escolhida no código. O endpoint `/narrar` utiliza a voz configurada e o modelo `eleven_v4` por padrão; nenhuma síntese ocorre até o consulente solicitar a narração de uma interpretação autorizada.
 5. Rota/subdomínio (ex.: `sibilla-ai.jrpasolini.tech`) no painel ou em `routes`.
 6. `npx wrangler deploy` → conferir `GET /health` (`narration: true` só com as duas chaves).
 7. Regra de Rate Limiting no painel (o limite em memória é só a primeira linha de defesa).
