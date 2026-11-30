@@ -153,3 +153,9 @@ test('ficha modal não recria resultado nem aciona sorteio: preserva estado, pos
   const askAI = new Function('fetch', src+'return askAI;')(() => { throw new Error('unexpected fetch'); });
   for (const pergunta of ['', '  ', undefined, null]) await askAI({pergunta}, null, null);
  });
+
+ test('deploy preserva a voz ElevenLabs configurada no dashboard', () => {
+  const toml = read('wrangler.toml');
+  assert.match(toml, /^keep_vars = true$/m);
+  assert.doesNotMatch(toml, /^\s*ELEVENLABS_VOICE_ID\s*=/m);
+ });
