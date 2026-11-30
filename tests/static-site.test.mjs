@@ -159,3 +159,39 @@ test('ficha modal não recria resultado nem aciona sorteio: preserva estado, pos
   assert.match(toml, /^keep_vars = true$/m);
   assert.doesNotMatch(toml, /^\s*ELEVENLABS_VOICE_ID\s*=/m);
  });
+
+
+test('narração: uma requisição mesmo com cliques concorrentes, download e reprodução usam o mesmo Blob URL', async () => {
+  const app = read('js/app.js');
+  const source = app.slice(app.indexOf('  function readingState('), app.indexOf('  // ---------- sobre ----------'));
+  const state = {}, other = {};
+  let calls=0, urls=0, played=0, revoked=0, paused=0, resolveFetch;
+  const player={play:async()=>{played++;},pause:()=>{paused++;}};
+  const URL={createObjectURL:()=>{urls++;return 'blob:audio';},revokeObjectURL:()=>{revoked++;}};
+  const fetch=()=>{calls++;return new Promise(resolve=>{resolveFetch=resolve;});};
+  const F=new Function('lastDraw','fetch','URL','h','CONFIG','L','$',source+'return {readingState,narrate,releaseReading};')(state,fetch,URL,()=>player,{workerUrl:'https://example.com'},()=> 'pt',()=>null);
+  const ai=F.readingState(state); ai.status='ready';ai.data={narrationToken:'valid'};
+  const first=F.narrate(state,{}); await F.narrate(state,{}); await F.narrate(other,{});
+  assert.equal(calls,1); assert.equal(ai.audioStatus,'pending');
+  resolveFetch({ok:true,blob:async()=>({size:42})}); await first; await F.narrate(state,{});
+  assert.equal(calls,1); assert.equal(urls,1); assert.equal(played,1); assert.equal(ai.audioUrl,'blob:audio');assert.equal(ai.player,player);assert.equal(ai.audioStatus,'ready');
+  assert.match(source,/href: ai.audioUrl, download: 'sibilla-interpretacao.mp3'/);
+  assert.match(source,/src: ai.audioUrl/);
+  F.releaseReading(state); assert.equal(revoked,1);assert.equal(paused,1);
+});
+test('narração: falha não reenvia uma requisição potencialmente faturada', async () => {
+  const app=read('js/app.js');const source=app.slice(app.indexOf('  function readingState('),app.indexOf('  // ---------- sobre ----------'));
+  const state={};let calls=0;
+  const F=new Function('lastDraw','fetch','CONFIG','$',source+'return {readingState,narrate};')(state,async()=>{calls++;throw Error('network');},{workerUrl:'https://example.com'},()=>null);
+  const ai=F.readingState(state);ai.status='ready';ai.data={narrationToken:'valid'};
+  await F.narrate(state,{});await F.narrate(state,{});
+  assert.equal(calls,1);assert.equal(ai.audioStatus,'error');
+});
+test('interpretação: uma resposta bem-sucedida é reutilizada e cliques concorrentes não repetem inferência', async () => {
+  const app=read('js/app.js');const source=app.slice(app.indexOf('  function readingState('),app.indexOf('  // ---------- sobre ----------'));
+  const state={pergunta:'Como será a semana?',type:'uma',cards:[{card:{id:'casa'},invertida:false}]};let calls=0,resolveFetch;
+  const F=new Function('lastDraw','fetch','CONFIG','L','$',source+'return {readingState,askAI};')(state,()=>{calls++;return new Promise(resolve=>{resolveFetch=resolve;});},{workerUrl:'https://example.com'},()=> 'pt',()=>null);
+  const first=F.askAI(state,null,{});await F.askAI(state,null,{});
+  assert.equal(calls,1);resolveFetch({ok:true,json:async()=>({ok:true,interpretacao:{titulo:'Teste'}})});await first;await F.askAI(state,null,{});
+  assert.equal(calls,1);assert.equal(F.readingState(state).status,'ready');
+});
