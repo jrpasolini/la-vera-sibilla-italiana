@@ -1,10 +1,10 @@
 /* Service worker: núcleo em pré-cache, imagens em cache sob demanda. Troque VERSION a cada release. */
-const VERSION = 'sibilla-v0.3.5';
+const VERSION = 'sibilla-v0.3.6';
 const CORE = [
   './', 'index.html', 'manifest.json', 'css/styles.css',
   'js/config.js', 'js/cards.js', 'js/i18n.js', 'js/accessibility.js', 'js/app.js',
   'fonts/cormorant.woff', 'fonts/cormorant-italic.woff', 'fonts/cinzel.woff', 'fonts/pinyon.woff', 'fonts/lora-400.ttf', 'fonts/lora-600.ttf',
-  'images/verso.webp', 'images/verso-thumb.webp', 'icons/icon-192.png', 'icons/favicon-64.png'
+  'images/verso.webp', 'images/verso-thumb.webp', 'icons/icon-192.png', 'icons/favicon-64.png', 'icons/sibilla-emblema.webp', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

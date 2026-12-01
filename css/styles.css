@@ -458,3 +458,9 @@ html:has(.ficha-modal[open]) { overflow: hidden; }
 /* Alinha a ação inicial de IA ao eixo do título e da divisória. */
 .ia > button.botao { display: block; margin-inline: auto; max-width: 100%; }
 .ia > [role='status'] { text-align: center; }
+
+/* Emblema oficial da Sibilla — escala responsiva, sem alterar o letreiro. */
+.marca-emblema { display: block; width: 5.5rem; height: auto; aspect-ratio: 1; flex: none; object-fit: contain; }
+@media (max-width: 760px) { .marca-emblema { width: 4.2rem; } }
+@media (max-width: 520px) { .marca-emblema { width: clamp(3rem, 12vw, 4rem); } }
+@media (max-width: 360px) { .marca { flex-wrap: wrap; justify-content: center; } .marca-emblema { width: 3.2rem; } }

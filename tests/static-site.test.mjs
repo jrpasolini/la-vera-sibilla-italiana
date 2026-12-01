@@ -200,3 +200,10 @@ test('interpretação: uma resposta bem-sucedida é reutilizada e cliques concor
   const css = read('css/styles.css');
   assert.match(css, /\.ia > button\.botao\s*\{[^}]*display: block;[^}]*margin-inline: auto;/);
  });
+
+ test('emblema oficial responsivo e disponível offline', () => {
+  assert.match(read('index.html'), /class="marca-emblema" src="icons\/sibilla-emblema.webp" alt=""/);
+  assert.match(read('css/styles.css'), /\.marca-emblema\s*\{[^}]*width: 5\.5rem/);
+  assert.ok(exists('icons/sibilla-emblema.webp'));
+  assert.match(read('sw.js'), /icons\/sibilla-emblema.webp/);
+ });
